@@ -6,7 +6,7 @@ import {
     Search, LayoutGrid, List
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Projects } from '../components/projects';
+import { Projects } from '../components/Projects';
 import { ProjectTeam } from '../components/ProjectTeam';
 
 export default function OpenPlotsPage() {

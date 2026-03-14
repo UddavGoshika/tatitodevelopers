@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
-import { Shield, Award, Diamond, Clock, Building2, Globe, HeartPulse, Construction, Users, Target, Eye, Sparkles } from 'lucide-react';
+import { Shield, Award, Diamond, Clock, Building2, Globe, HeartPulse, Construction, Users, Target, Sparkles } from 'lucide-react';
 import { ArchitecturalCurves } from './ui/ArchitecturalCurves';
 
 // @ts-ignore
@@ -28,7 +27,7 @@ export function About() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="relative flex flex-col items-center justify-center p-12 border border-[#C6A75E]/20 bg-[#161618]/40 backdrop-blur-3xl rounded-[4rem] shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
+          className="relative flex flex-col items-center justify-center p-12 border border-[#C6A75E]/20 bg-[#161618]/40 backdrop-blur-xl rounded-[4rem] shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
         >
           {/* Main Logo Presence */}
           <div className="relative group p-10">
@@ -36,7 +35,7 @@ export function About() {
             <img
               src={navlogo}
               alt="Tatito Logo"
-              className="h-64 md:h-[450px] w-auto object-contain brightness-125 contrast-110 drop-shadow-[0_0_40px_rgba(198,167,94,0.4)] transition-transform duration-1000 hover:scale-105"
+              className="h-48 sm:h-64 md:h-[450px] w-auto max-w-full object-contain brightness-125 contrast-110 drop-shadow-[0_0_40px_rgba(198,167,94,0.4)] transition-transform duration-1000 hover:scale-105"
             />
           </div>
 
@@ -64,12 +63,12 @@ export function About() {
           >
             <span className="text-[#C6A75E] tracking-[10px] text-sm font-black uppercase mb-6 block border-l-2 border-[#C6A75E] pl-6 uppercase">About Us</span>
             <h2 className="text-5xl md:text-7xl mb-12 text-[#F5F5F5] font-serif leading-[1.1]">
-              Redefining <span className="text-[#C6A75E] italic">Luxury Living</span>
+              Tatito <span className="text-[#C6A75E] italic">Developers & Promoters</span>
             </h2>
 
             <div className="space-y-12">
               <p className="text-[#F5F5F5] text-2xl leading-relaxed font-light tracking-wide lg:max-w-xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                At TATITO, we go beyond mere structures. We curate diverse lifestyle streams including premium <strong>Open Plots</strong>, sustainable <strong>Farm Lands</strong>, royal <strong>Villas</strong>, and bespoke <strong>Interiors</strong>.
+                At TATITO Developers and Promoters, we go beyond mere structures. We curate diverse lifestyle streams including premium <strong>Open Plots</strong>, sustainable <strong>Farm Lands</strong>, royal <strong>Villas</strong>, and bespoke <strong>Interiors</strong>.
               </p>
 
               {/* Detailed Quadrants */}
@@ -117,7 +116,7 @@ export function About() {
             className="pt-10 flex flex-col gap-6"
           >
             <div className="w-48 h-[2px] bg-[#C6A75E]" />
-            <span className="text-[#F5F5F5] text-[10px] tracking-[8px] uppercase font-black opacity-30 tracking-widest">THE TATITO LEGACY</span>
+            {/* <span className="text-[#F5F5F5] text-[10px] tracking-[8px] uppercase font-black opacity-30 tracking-widest">THE TATITO LEGACY</span> */}
           </motion.div>
         </div>
       </div>
@@ -132,7 +131,7 @@ export function About() {
             className="text-center mb-20"
           >
             <h2 className="text-3xl md:text-4xl text-[#C6A75E]" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
-              The Pillars of TATITO
+              Pillars of TATITO Eco System
             </h2>
             <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#C6A75E] to-transparent mx-auto mt-6" />
           </motion.div>

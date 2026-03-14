@@ -1,215 +1,304 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { MapPin, Ruler, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { ArchitecturalCurves } from './ui/ArchitecturalCurves';
 import { Link } from 'react-router-dom';
 
-const galleryProjects = [
+const projectData = [
+  // Open Plots
   {
     id: 1,
-    name: 'Astra Valley',
-    type: 'Open Plots',
-    location: 'Madugula, Visakhapatnam',
-    sqft: '2,500 - 5,000',
-    description: 'An exquisite sanctuary where curated land holdings meet the whispering winds of the valley, crafted for the true connoisseur.',
-    image: 'https://images.unsplash.com/photo-1628592102171-0775d2ff0036?q=80&w=2070',
-    tagline: 'The Valley\'s Crown Jewel'
+    category: "Open Plots",
+    title: "Astra Valley",
+    location: "Madugula, Visakhapatnam",
+    size: "100 | 150-300 SQFT",
+    tag: "Luxury Plots",
+    image: "https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/astra%20valley.jpeg",
+    description: "An exquisite sanctuary where curated land holdings meet the whispering winds of the valley, crafted for the true connoisseur.",
+    tagline: "The Valley's Crown Jewel",
+    link: "/project/astra-valley"
   },
   {
     id: 2,
-    name: 'Goutam Valley',
-    type: 'Luxury Plots',
-    location: 'Bheemili, Visakhapatnam',
-    sqft: '3,800 - 6,000',
-    description: 'Bespoke coastal living that blends the tranquility of the sea with meticulously planned luxury infrastructure.',
-    image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013',
-    tagline: 'Coastal Elegance Defined'
+    category: "Open Plots",
+    title: "Goutam Valley",
+    location: "Bheemili, Visakhapatnam",
+    size: "150-300 SQFT",
+    tag: "Coastal Plots",
+    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013",
+    description: "Bespoke coastal living that blends the tranquility of the sea with meticulously planned luxury infrastructure.",
+    tagline: "Coastal Elegance Defined",
+    link: "/project/goutam-valley"
   },
   {
     id: 3,
-    name: 'Imperial Villas',
-    type: 'Triplex Royal Villas',
-    location: 'Gachibowli, Hyderabad',
-    sqft: '4,500+',
-    description: 'A masterpiece of privacy and prestige, these private estates offer a bespoke living experience beyond comparison.',
-    image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2070',
-    tagline: 'Legacy of Royal Living'
+    category: "Open Plots",
+    title: "The Royal Estate",
+    location: "Siripuram, Visakhapatnam",
+    size: "1,500 – 3,000 SQFT",
+    tag: "Premium Plots",
+    image: "https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/parks%20and%20gardens.jpg",
+    description: "A coronation of urban living, situated at the pinnacle of city prestige and architectural grandeur.",
+    tagline: "Urban Sovereign Land",
+    link: "#"
   },
+  // Apartments
   {
     id: 4,
-    name: 'Green View Farms',
-    type: 'Sustainable Farmlands',
-    location: 'Chipurupalle, Vizianagaram',
-    sqft: '10,000+',
-    description: 'Return to the soul of the earth; lush agrarian retreats that offer a timeless escape into nature\'s purest embrace.',
-    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000',
-    tagline: 'Agrarian Tranquility'
+    category: "Apartments",
+    title: "Sky Residency",
+    location: "MVP Colony, Visakhapatnam",
+    size: "1,800 – 2,500 SQFT",
+    tag: "Luxury Living",
+    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2000",
+    description: "Elevate your perspective in these meticulously designed multi-level residences overlooking the city skyline.",
+    tagline: "The Vertical Sanctuary",
+    link: "#"
   },
   {
     id: 5,
-    name: 'Skyline Duplex',
-    type: 'Urban Luxury Homes',
-    location: 'Madhapur, Hyderabad',
-    sqft: '3,200',
-    description: 'Elevate your urban existence in these meticulously designed multi-level residences overlooking the city skyline.',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070',
-    tagline: 'The Vertical Sanctuary'
+    category: "Apartments",
+    title: "Zenith Heights",
+    location: "Seethammadhara, Vizag",
+    size: "2,200 – 3,500 SQFT",
+    tag: "Modern Urban",
+    image: "https://images.unsplash.com/photo-1567684014761-b618b6983852?q=80&w=2000",
+    description: "Crafted for the elite, Zenith Heights represents the pinnacle of contemporary urban architecture and comfort.",
+    tagline: "Pinnacle of Comfort",
+    link: "#"
+  },
+  // Villas
+  {
+    id: 6,
+    category: "Villas",
+    title: "Imperial Villas",
+    location: "Gachibowli, Hyderabad",
+    size: "4,500+ SQFT",
+    tag: "Triplex Royal Villas",
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2070",
+    description: "A masterpiece of privacy and prestige, these private estates offer a bespoke living experience beyond comparison.",
+    tagline: "Legacy of Royal Living",
+    link: "#"
+  },
+  {
+    id: 7,
+    category: "Villas",
+    title: "Golden Palms",
+    location: "Kommadi, Visakhapatnam",
+    size: "3,500 – 5,000 SQFT",
+    tag: "Bespoke Villas",
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070",
+    description: "Where tropical serenity meets modern engineering, creating an oasis of peace for the modern family.",
+    tagline: "Tropical Haven",
+    link: "#"
+  },
+  // Individual Houses
+  {
+    id: 8,
+    category: "Individual Houses",
+    title: "Gilded Manor",
+    location: "Rushikonda, Visakhapatnam",
+    size: "3,200 SQFT",
+    tag: "Luxe Mansions",
+    image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=2000",
+    description: "Independent sanctuaries of privacy and comfort, designed with classical proportions and modern flair.",
+    tagline: "Sovereign Independence",
+    link: "#"
+  },
+  // Farm Lands
+  {
+    id: 9,
+    category: "Farm Lands",
+    title: "Green View Farms",
+    location: "Araku Valley",
+    size: "20,000+ SQFT",
+    tag: "Agrarian Retreat",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000",
+    description: "Return to the earth in these lush retreats, where organic living meets luxury infrastructure.",
+    tagline: "Lush Agrarian Legacy",
+    link: "#"
+  },
+  {
+    id: 10,
+    category: "Interiors",
+    title: "Royal Interiors",
+    location: "Visakhapatnam",
+    size: "Variable SQFT",
+    tag: "Interior Curation",
+    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000",
+    description: "Exquisite interior masterpieces tailored to reflect your unique legacy and sophisticated taste.",
+    tagline: "Aesthetics of Grandeur",
+    link: "#"
   }
 ];
 
-export function Gallery() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+const categories = ["Open Plots", "Apartments", "Villas", "Individual Houses", "Farm Lands", "Interiors"];
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      handleNext();
-    }, 8000);
-    return () => clearInterval(timer);
-  }, [currentSlide]);
+function CategorySlider({ category, projects }: { category: string, projects: typeof projectData }) {
+  const [index, setIndex] = useState(0);
+  const project = projects[index];
 
-  const handleNext = () => {
-    setCurrentSlide((prev) => (prev + 1) % galleryProjects.length);
-  };
-
-  const handlePrev = () => {
-    setCurrentSlide((prev) => (prev === 0 ? galleryProjects.length - 1 : prev - 1));
-  };
-
-  const activeProject = galleryProjects[currentSlide];
+  const next = () => setIndex((prev) => (prev + 1) % projects.length);
+  const prev = () => setIndex((prev) => (prev === 0 ? projects.length - 1 : prev - 1));
 
   return (
-    <section id="gallery" className="relative min-h-[90vh] py-12 px-4 md:px-12 flex items-center overflow-hidden bg-[#0B0B0D]">
-      {/* Background Ambience */}
-      <div className="absolute inset-4 border border-[#C6A75E]/10 rounded-[3rem] pointer-events-none z-[1]" />
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-[radial-gradient(circle_at_70%_50%,rgba(198,167,94,0.08)_0%,transparent_70%)] pointer-events-none" />
-      <ArchitecturalCurves className="opacity-0.05" opacity={0.05} />
+    <div className="py-24 border-t border-[#C6A75E]/10 flex flex-col gap-12">
+      {/* Category Label */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        className="px-4 md:px-12 flex items-center gap-6"
+      >
+        <h2 className="text-4xl md:text-5xl text-[#C6A75E] font-serif font-medium">{category}</h2>
+        <div className="flex-grow h-[1px] bg-[#C6A75E]/20" />
+      </motion.div>
 
-      <div className="max-w-[1720px] mx-auto relative z-10 w-full">
+      {/* Slider Layout: Image Left | Info Right */}
+      <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 px-4 md:px-12 items-center">
 
-        {/* CONDENSED HEADING */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-10"
-        >
-          <span className="text-[#C6A75E] tracking-[8px] text-[8px] font-black uppercase mb-2 block">Visual Discovery</span>
-          <h2 className="text-3xl md:text-5xl text-[#F5F5F5]" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500 }}>
-            Cinematic <span className="text-[#C6A75E] italic">Immersion Gallery</span>
-          </h2>
-        </motion.div>
+        {/* Image Section (Fixed Left) */}
+        <div className="w-full lg:w-[60%] relative group">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.8 }}
+              className="relative aspect-[16/9] lg:aspect-[16/10] overflow-hidden rounded-[2.5rem] border border-[#C6A75E]/20"
+            >
+              <ImageWithFallback
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-[2000ms]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+              {/* In-Image Tagline */}
+              <div className="absolute bottom-10 left-10 flex items-center gap-4 z-20">
+                <div className="w-12 h-[1px] bg-[#C6A75E]" />
+                <span className="text-[10px] tracking-[5px] uppercase font-black text-white/80">{project.tagline}</span>
+              </div>
 
-          {/* LEFT: WIDER/SHORTER IMAGE CANVAS (8 COLS) */}
-          <div className="lg:col-span-8 relative group">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                className="relative aspect-[16/8.5] overflow-hidden rounded-[2.5rem] border border-[#C6A75E]/20 shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 z-10" />
-                <ImageWithFallback
-                  src={activeProject.image}
-                  alt={activeProject.name}
-                  className="w-full h-full object-cover brightness-[0.85] transition-transform duration-[3000ms] hover:scale-105"
-                />
-
-                {/* Visual Label */}
-                <div className="absolute bottom-8 left-10 z-20 flex items-center gap-4">
-                  <div className="w-12 h-[1px] bg-[#C6A75E]" />
-                  <span className="text-[10px] tracking-[4px] uppercase font-bold text-[#F5F5F5]/70">{activeProject.tagline}</span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* NAVIGATION ARROWS */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 z-30 flex justify-between pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-              <button
-                onClick={handlePrev}
-                className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-[#C6A75E]/30 flex items-center justify-center text-white pointer-events-auto hover:bg-[#C6A75E] hover:text-black transition-all duration-500"
-              >
+              {/* Navigation Arrows on Image */}
+              <button onClick={prev} className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/40 backdrop-blur-md border border-[#C6A75E]/20 flex items-center justify-center text-white hover:bg-[#C6A75E] hover:text-black transition-all z-30">
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              <button
-                onClick={handleNext}
-                className="w-12 h-12 rounded-full bg-black/40 backdrop-blur-md border border-[#C6A75E]/30 flex items-center justify-center text-white pointer-events-auto hover:bg-[#C6A75E] hover:text-black transition-all duration-500"
-              >
+              <button onClick={next} className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white text-black border border-[#C6A75E]/20 flex items-center justify-center hover:bg-[#C6A75E] transition-all z-30">
                 <ChevronRight className="w-5 h-5" />
               </button>
-            </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
-          {/* RIGHT: NARRATIVE PROJECT DATA (4 COLS) */}
-          <div className="lg:col-span-4 space-y-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.6 }}
-                className="space-y-8"
-              >
-                <div className="space-y-2">
-                  <span className="text-[#C6A75E] tracking-[6px] text-[9px] font-black uppercase inline-block">Featured Residence</span>
-                  <h3 className="text-5xl md:text-6xl text-white font-serif leading-none" style={{ fontWeight: 500 }}>
-                    {activeProject.name.split(' ')[0]} <br />
-                    <span className="text-[#C6A75E] italic translate-x-4 inline-block">{activeProject.name.split(' ')[1]}</span>
-                  </h3>
+        {/* Info Section (Fixed Right) */}
+        <div className="w-full lg:w-[40%] space-y-10">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.6 }}
+              className="space-y-10"
+            >
+              <div className="space-y-4">
+                {/* <span className="text-[#C6A75E] tracking-[6px] text-[10px] font-black uppercase inline-block opacity-80">Featured Residence</span> */}
+                <h3 className="text-7xl lg:text-8xl text-white font-serif leading-[0.9]">
+                  {project.title.split(' ')[0]} <br />
+                  <span className="text-[#C6A75E] italic inline-block mt-2">
+                    {project.title.split(' ').slice(1).join(' ')}
+                  </span>
+                </h3>
+              </div>
+
+              <div className="space-y-6 pt-4">
+                <div className="flex items-center gap-4 text-[#7A7A7A]">
+                  <MapPin className="w-4 h-4 text-[#C6A75E]" />
+                  <span className="text-xs tracking-[2px] uppercase font-bold">{project.location}</span>
                 </div>
-
-                <div className="space-y-4 border-l border-[#C6A75E]/30 pl-6">
-                  <div className="flex items-center gap-3">
-                    <MapPin className="w-3.5 h-3.5 text-[#C6A75E]" />
-                    <span className="text-[12px] text-[#B5B5B5] tracking-widest">{activeProject.location}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Ruler className="w-3.5 h-3.5 text-[#C6A75E]" />
-                    <span className="text-[12px] text-[#B5B5B5] tracking-widest">{activeProject.sqft} SQFT</span>
-                  </div>
-                  <div className="inline-block px-3 py-1 bg-[#C6A75E]/10 border border-[#C6A75E]/30 text-[#C6A75E] text-[9px] font-bold tracking-[2px] uppercase">
-                    {activeProject.type}
-                  </div>
+                <div className="flex items-center gap-4 text-[#7A7A7A]">
+                  <Ruler className="w-4 h-4 text-[#C6A75E]" />
+                  <span className="text-xs tracking-[2px] uppercase font-bold">{project.size}</span>
                 </div>
+                <div className="inline-block px-5 py-2 border border-[#C6A75E]/40 text-[#C6A75E] text-[10px] tracking-[3px] font-black uppercase">
+                  {project.tag}
+                </div>
+              </div>
 
-                <p className="text-[#8A8A8A] text-lg leading-relaxed font-light italic" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  "{activeProject.description}"
-                </p>
+              <p className="text-[#8A8A8A] text-xl leading-relaxed font-light italic" style={{ fontFamily: "'Playfair Display', serif" }}>
+                "{project.description}"
+              </p>
 
-                <div className="pt-4">
-                  <Link to={activeProject.id === 1 ? '/project/astra-valley' : activeProject.id === 2 ? '/project/goutam-valley' : '#'} className="flex items-center gap-6 group/link">
-                    <div className="w-14 h-14 rounded-full border border-[#C6A75E]/30 flex items-center justify-center group-hover/link:bg-[#C6A75E] transition-all duration-500">
-                      <ArrowRight className="w-5 h-5 text-[#C6A75E] group-hover/link:text-black" />
+              <div className="pt-4 flex flex-col gap-12">
+                {(project.title === 'Astra Valley' || project.title === 'Goutam Valley') ? (
+                  <Link to={project.link} className="inline-flex items-center gap-8 group/cta">
+                    <div className="w-16 h-16 rounded-full border border-[#C6A75E]/30 flex items-center justify-center group-hover/cta:bg-[#C6A75E] transition-all duration-500 shadow-[0_0_30px_rgba(198,167,94,0.1)]">
+                      <ArrowRight className="w-6 h-6 text-[#C6A75E] group-hover/cta:text-black" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-[9px] tracking-[4px] uppercase font-black text-white">Explore Project</span>
-                      <span className="text-[8px] text-[#C6A75E] tracking-[2px] uppercase opacity-60">Full Case Study</span>
+                      <span className="text-xs tracking-[5px] uppercase font-black text-white group-hover/cta:text-[#C6A75E] transition-colors">Explore Project</span>
+                      <span className="text-[10px] text-[#7A7A7A] tracking-[3px] uppercase font-bold">Full Case Study</span>
                     </div>
                   </Link>
+                ) : (
+                  <div className="inline-flex items-center gap-8 opacity-60">
+                    <div className="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center">
+                      <MapPin className="w-6 h-6 text-[#7A7A7A]" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-xs tracking-[5px] uppercase font-black text-white">COMING SOON</span>
+                      <span className="text-[10px] text-[#C6A75E] tracking-[3px] uppercase font-bold italic">Waitlist Open</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Pagination Dots */}
+                <div className="flex items-center gap-3">
+                  {projects.map((_, i) => (
+                    <div
+                      key={i}
+                      className={`h-[1px] transition-all duration-700 ${i === index ? 'w-12 bg-[#C6A75E]' : 'w-4 bg-white/10'}`}
+                    />
+                  ))}
                 </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Pagination Visual */}
-            <div className="flex items-center gap-3 pt-8 pb-4">
-              {galleryProjects.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setCurrentSlide(i)}
-                  className={`h-[2px] transition-all duration-500 ${currentSlide === i ? 'w-10 bg-[#C6A75E]' : 'w-4 bg-white/10 hover:bg-white/30'}`}
-                />
-              ))}
-            </div>
-          </div>
-
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
+      </div>
+    </div>
+  );
+}
+
+export function Gallery() {
+  return (
+    <section id="gallery" className="relative bg-[#0B0B0D] overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(198,167,94,0.02)_0%,transparent_70%)] pointer-events-none" />
+
+      <div className="max-w-[1720px] mx-auto relative z-10 pt-32">
+        <div className="text-center mb-24">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            {/* <span className="text-[#C6A75E] tracking-[10px] text-[10px] font-black uppercase mb-4 block">Visual Discovery</span> */}
+            <h1 className="text-6xl md:text-8xl text-white font-serif mb-8">Projects <span className="text-[#C6A75E] italic">Gallery</span></h1>
+            <div className="w-32 h-[1px] bg-gradient-to-r from-transparent via-[#C6A75E] to-transparent mx-auto" />
+          </motion.div>
+        </div>
+
+        {/* Vertical Stack of Category Sliders */}
+        {categories.map((category) => {
+          const categoryProjects = projectData.filter(p => p.category === category);
+          if (categoryProjects.length === 0) return null;
+          return <CategorySlider key={category} category={category} projects={categoryProjects} />;
+        })}
+
+        {/* Footer Contact */}
+        {/* <div className="py-40 text-center border-t border-[#C6A75E]/10">
+          <h3 className="text-3xl text-white font-serif mb-10">Experience the <span className="text-[#C6A75E] italic">Tatito Standard</span></h3>
+          <button className="px-14 py-5 bg-[#C6A75E] text-black font-black tracking-[6px] text-[10px] uppercase transition-all duration-500 hover:bg-white rounded-full shadow-2xl hover:scale-105">
+            Contact Concierge
+          </button>
+        </div> */}
       </div>
     </section>
   );

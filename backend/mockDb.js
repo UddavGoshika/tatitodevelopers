@@ -103,4 +103,5 @@ module.exports = {
     User: new MockModel('users'),
     Setting: new MockModel('settings'),
     Media: new MockModel('media'),
+    Invoice: new MockModel('invoices'),
 };

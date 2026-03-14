@@ -7,7 +7,7 @@ import {
     Diamond, Globe, ShieldCheck, Play
 } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
-import { Projects } from '../components/projects';
+import { Projects } from '../components/Projects';
 import { ProjectTeam } from '../components/ProjectTeam';
 import { ProjectTabs } from '../components/ProjectTabs';
 // @ts-ignore
@@ -242,7 +242,7 @@ categoryData['farms'].connectivity = [
 const tabs = [
     { id: 'amenities', label: 'Amenities', icon: <Layout className="w-4 h-4" /> },
     { id: 'floorplan', label: 'Floor Plan', icon: <FileText className="w-4 h-4" /> },
-    { id: 'specifications', label: 'Specifications', icon: <ListChecks className="w-4 h-4" /> },
+    { id: 'specifications', label: 'Near By Locations', icon: <ListChecks className="w-4 h-4" /> },
     { id: 'location', label: 'Location', icon: <MapPin className="w-4 h-4" /> },
     { id: 'sitelayout', label: 'Site Layout', icon: <Ruler className="w-4 h-4" /> },
     { id: 'wip', label: 'Work in Progress', icon: <Hammer className="w-4 h-4" /> },

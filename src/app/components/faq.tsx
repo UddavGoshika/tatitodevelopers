@@ -44,7 +44,7 @@ export function FAQ() {
             transition={{ duration: 0.8 }}
             className="sticky top-32"
           >
-            <span className="text-[#C6A75E] tracking-[6px] text-xs font-bold uppercase mb-4 block">Knowledge Base</span>
+            {/* <span className="text-[#C6A75E] tracking-[6px] text-xs font-bold uppercase mb-4 block">Knowledge Base</span> */}
             <h2 className="text-4xl md:text-5xl mb-8 text-[#C6A75E]" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
               Frequently Asked <br /> <span className="text-[#F5F5F5]">Questions</span>
             </h2>

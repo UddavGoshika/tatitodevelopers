@@ -25,7 +25,14 @@ export default defineConfig({
   server: {
     allowedHosts: [
       'bolt-packs-lobby-setup.trycloudflare.com',
-      'memphis-chemistry-procedures-sample.trycloudflare.com'
+      'memphis-chemistry-procedures-sample.trycloudflare.com',
+      'declare-mic-vacation-compression.trycloudflare.com'
     ],
+    proxy: {
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+      },
+    },
   },
 })

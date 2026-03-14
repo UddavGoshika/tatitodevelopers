@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 import axios from 'axios';
 import {
     BarChart3,
@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { VisualBuilder } from './builder/VisualBuilder';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'http://localhost:4000/api';
 
 // --- PREMIUM COMPONENTS ---
 
@@ -160,21 +160,64 @@ const StatCard = ({ label, value, trend, color }: any) => (
 const PagesManager = () => {
     const [pages, setPages] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
+    const [showAddModal, setShowAddModal] = useState(false);
+    const [newPage, setNewPage] = useState({ title: '', slug: '' });
+
+    const fetchPages = () => {
+        setLoading(true);
+        axios.get(`${API_BASE}/pages`)
+            .then(res => {
+                console.log("Pages fetched:", res.data);
+                setPages(res.data);
+            })
+            .catch(err => {
+                console.error("Fetch error:", err);
+                alert("Could not connect to backend. Ensure server is running on port 4000.");
+            })
+            .finally(() => setLoading(false));
+    };
 
     useEffect(() => {
-        axios.get(`${API_BASE}/pages`)
-            .then(res => setPages(res.data))
-            .catch(err => console.error(err))
-            .finally(() => setLoading(false));
+        fetchPages();
     }, []);
+
+    const handleCreatePage = async () => {
+        if (!newPage.title) return alert("Title required");
+        try {
+            await axios.post(`${API_BASE}/pages`, {
+                ...newPage,
+                status: 'published',
+                createdAt: new Date().toISOString()
+            });
+            setShowAddModal(false);
+            setNewPage({ title: '', slug: '' });
+            fetchPages();
+        } catch (err) { alert("Error creating page"); }
+    };
+
+    const handleSeed = async () => {
+        if (!window.confirm("This will overwrite current data with factory defaults. Proceed?")) return;
+        try {
+            setLoading(true);
+            await axios.post(`${API_BASE}/pages/factory/seed`);
+            alert("Database reset to factory defaults!");
+            fetchPages();
+        } catch (err) { 
+            console.error(err);
+            alert("Seed failed. Ensure server is running."); 
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const handleDuplicate = async (page: any) => {
         try {
-            const res = await axios.post(`${API_BASE}/pages`, {
+            await axios.post(`${API_BASE}/pages`, {
                 title: `${page.title} (Copy)`,
-                slug: `${page.slug}-copy`
+                slug: `${page.slug}-copy`,
+                status: page.status
             });
-            setPages([res.data, ...pages]);
+            fetchPages();
         } catch (err) { alert("Error duplicating"); }
     };
 
@@ -182,70 +225,130 @@ const PagesManager = () => {
         if (!window.confirm("Delete this page? This cannot be undone.")) return;
         try {
             await axios.delete(`${API_BASE}/pages/${id}`);
-            setPages(pages.filter(p => p._id !== id));
+            fetchPages();
         } catch (err) { alert("Error deleting"); }
     };
 
     return (
-        <div className="animate-in fade-in duration-700">
+        <div className="animate-in fade-in duration-700 min-h-[60vh]">
             <div className="flex justify-between items-end mb-10">
                 <div className="space-y-2">
-                    <h2 className="text-3xl font-bold tracking-tight">Website Structure</h2>
-                    <p className="text-gray-500">Manage all your independent and dynamic web pages here.</p>
+                    <h2 className="text-4xl font-bold tracking-tight text-white">Website Structure</h2>
+                    <p className="text-gray-500 text-lg">Manage all your independent and dynamic web pages here.</p>
                 </div>
-                <button className="bg-[#C6A75E] text-black px-7 py-3 rounded-2xl font-bold flex items-center gap-2 hover:bg-[#E2C37C] transition-all shadow-xl shadow-[#C6A75E]/20">
-                    <Plus size={20} /> Create New Instance
-                </button>
+                <div className="flex gap-4">
+                    <button onClick={handleSeed} className="bg-white/5 text-gray-400 px-6 py-3 rounded-2xl font-bold hover:bg-white/10 transition-all border border-white/5 text-xs uppercase tracking-widest">
+                        Seed Defaults
+                    </button>
+                    <button onClick={() => setShowAddModal(true)} className="bg-[#C6A75E] text-black px-8 py-3 rounded-2xl font-bold flex items-center gap-2 hover:bg-[#E2C37C] transition-all shadow-xl shadow-[#C6A75E]/20">
+                        <Plus size={20} /> Create New Instance
+                    </button>
+                </div>
             </div>
 
-            <div className="bg-[#111116] rounded-3xl border border-white/10 overflow-hidden shadow-2xl backdrop-blur-2xl">
+            {showAddModal && (
+                <div className="mb-10 p-8 bg-[#111116] border border-[#C6A75E]/30 rounded-[32px] shadow-2xl animate-in fade-in slide-in-from-top-4">
+                    <h3 className="text-xl font-bold mb-6">New Page Configuration</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label className="block text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-2">Display Title</label>
+                            <input 
+                                type="text" 
+                                placeholder="e.g. Luxury Villas"
+                                value={newPage.title}
+                                onChange={e => setNewPage({...newPage, title: e.target.value, slug: e.target.value.toLowerCase().replace(/\s+/g, '-')})}
+                                className="w-full bg-[#0B0B0D] border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-[#C6A75E] text-white"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-2">URL Slug</label>
+                            <input 
+                                type="text" 
+                                placeholder="luxury-villas"
+                                value={newPage.slug}
+                                onChange={e => setNewPage({...newPage, slug: e.target.value})}
+                                className="w-full bg-[#0B0B0D] border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-[#C6A75E] text-white"
+                            />
+                        </div>
+                    </div>
+                    <div className="flex justify-end gap-4">
+                        <button onClick={() => setShowAddModal(false)} className="px-6 py-3 text-gray-500 font-bold">Cancel</button>
+                        <button onClick={handleCreatePage} className="bg-[#C6A75E] text-black px-8 py-3 rounded-xl font-bold hover:opacity-90">Confirm Creation</button>
+                    </div>
+                </div>
+            )}
+
+            <div className="bg-[#111116] rounded-[40px] border border-white/10 overflow-hidden shadow-2xl backdrop-blur-2xl">
                 {loading ? (
-                    <div className="p-20 text-center text-gray-500 flex flex-col items-center gap-4">
-                        <div className="w-12 h-12 border-4 border-[#C6A75E]/20 border-t-[#C6A75E] rounded-full animate-spin"></div>
-                        <span>Acquiring page data...</span>
+                    <div className="p-32 text-center text-gray-500 flex flex-col items-center gap-6">
+                        <div className="w-16 h-16 border-4 border-[#C6A75E]/10 border-t-[#C6A75E] rounded-full animate-spin"></div>
+                        <span className="text-xl font-medium tracking-wide">Acquiring page data from master node...</span>
+                    </div>
+                ) : pages.length === 0 ? (
+                    <div className="p-32 text-center text-gray-600 flex flex-col items-center gap-6">
+                        <Files size={64} className="opacity-10" />
+                        <span className="text-xl font-medium">No pages detected. Start by creating a new instance.</span>
+                        <button onClick={handleSeed} className="text-[#C6A75E] font-bold underline">Or seed default pages</button>
                     </div>
                 ) : (
-                    <table className="w-full text-left border-collapse">
-                        <thead>
-                            <tr className="bg-white/5 text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">
-                                <th className="p-6">Title</th>
-                                <th className="p-6">URL Path</th>
-                                <th className="p-6">Visibility</th>
-                                <th className="p-6 text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {pages.map(page => (
-                                <tr key={page._id} className="border-b border-white/5 hover:bg-white/[0.02] transition-colors group">
-                                    <td className="p-6">
-                                        <div className="flex items-center gap-3">
-                                            <div className="w-2 h-2 bg-[#C6A75E] rounded-full opacity-50 group-hover:opacity-100 transition-opacity"></div>
-                                            <span className="font-bold text-lg">{page.title}</span>
-                                        </div>
-                                    </td>
-                                    <td className="p-6">
-                                        <code className="bg-white/5 px-2 py-1 rounded text-[#C6A75E] text-xs">/{page.slug}</code>
-                                    </td>
-                                    <td className="p-6">
-                                        <span className="px-3 py-1.5 text-[10px] font-bold tracking-widest rounded-full uppercase bg-green-500/10 text-green-500 border border-green-500/20">
-                                            {page.status || 'published'}
-                                        </span>
-                                    </td>
-                                    <td className="p-6 text-right flex items-center justify-end gap-3">
-                                        <Link to={`/admin/pages/${page._id}/build`} className="bg-[#C6A75E]/10 px-4 py-2 rounded-xl text-[#C6A75E] text-xs font-bold hover:bg-[#C6A75E] hover:text-black transition-all">
-                                            Edit Design
-                                        </Link>
-                                        <button onClick={() => handleDuplicate(page)} className="p-2 text-gray-500 hover:text-white transition-colors">
-                                            <Copy size={16} />
-                                        </button>
-                                        <button onClick={() => handleDelete(page._id)} className="p-2 text-gray-500 hover:text-red-400 transition-colors">
-                                            <Trash2 size={16} />
-                                        </button>
-                                    </td>
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-left border-separate border-spacing-0">
+                            <thead>
+                                <tr className="bg-white/[0.03]">
+                                    <th className="p-8 text-[10px] text-gray-500 font-bold uppercase tracking-[0.3em]">Master Identity</th>
+                                    <th className="p-8 text-[10px] text-gray-500 font-bold uppercase tracking-[0.3em]">URL Ecosystem</th>
+                                    <th className="p-8 text-[10px] text-gray-500 font-bold uppercase tracking-[0.3em]">Status</th>
+                                    <th className="p-8 text-right text-[10px] text-gray-500 font-bold uppercase tracking-[0.3em]">Lifecycle Actions</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {pages.map(page => (
+                                    <tr key={page._id} className="border-b border-white/5 hover:bg-white/[0.015] transition-all duration-500 group">
+                                        <td className="p-8">
+                                            <div className="flex items-center gap-6">
+                                                <div className="w-14 h-14 bg-[#1A1A22] border border-white/10 rounded-2xl flex items-center justify-center text-[#C6A75E] font-bold group-hover:border-[#C6A75E]/30 transition-all">
+                                                    {page.title.charAt(0)}
+                                                </div>
+                                                <div>
+                                                    <span className="font-bold text-2xl block mb-1 text-white/90">{page.title}</span>
+                                                    <span className="text-[10px] text-gray-600 uppercase tracking-widest">Modified {new Date(page.createdAt || Date.now()).toLocaleDateString()}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td className="p-8">
+                                            <div className="flex items-center gap-2 group/link">
+                                                <code className="bg-white/5 px-4 py-2 rounded-xl text-[#C6A75E] text-xs font-mono">/{page.slug}</code>
+                                                <a href={`/p/${page.slug}`} target="_blank" className="text-gray-600 hover:text-white transition-colors">
+                                                    <ExternalLink size={14} />
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td className="p-8">
+                                            <div className="flex items-center gap-3">
+                                                <div className="w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.4)]"></div>
+                                                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-green-500/80">
+                                                    {page.status || 'Active'}
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td className="p-8">
+                                            <div className="flex items-center justify-end gap-3 opacity-100 group-hover:opacity-100 transition-opacity duration-500">
+                                                <Link to={`/admin/pages/${page._id}/build`} className="bg-[#C6A75E] text-black px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-white transition-all transform hover:scale-105 shadow-xl shadow-[#C6A75E]/10">
+                                                    Edit Design
+                                                </Link>
+                                                <button onClick={() => handleDuplicate(page)} className="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-gray-400 hover:text-white transition-all">
+                                                    <Copy size={16} />
+                                                </button>
+                                                <button onClick={() => handleDelete(page._id)} className="p-3 bg-white/5 hover:bg-red-500/20 border border-white/10 rounded-xl text-gray-400 hover:text-red-400 transition-all">
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 )}
             </div>
         </div>

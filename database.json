@@ -61,20 +61,55 @@
       "createdAt": "2026-03-05T06:51:18.564Z",
       "title": "Goutam Valley",
       "slug": "goutam-valley",
-      "status": "published"
+      "status": "published",
+      "order": 8
+    },
+    {
+      "_id": "astra-valley-id",
+      "createdAt": "2026-03-13T22:59:38Z",
+      "title": "Astra Valley",
+      "slug": "astra-valley",
+      "status": "published",
+      "order": 9
+    },
+    {
+      "_id": "astra-valley-p1-id",
+      "createdAt": "2026-03-13T22:59:38Z",
+      "title": "Astra Valley Phase 1",
+      "slug": "astra-valley-phase-1",
+      "status": "published",
+      "order": 10
+    },
+    {
+      "_id": "astra-valley-p2-id",
+      "createdAt": "2026-03-13T22:59:38Z",
+      "title": "Astra Valley Phase 2",
+      "slug": "astra-valley-phase-2",
+      "status": "published",
+      "order": 11
     }
   ],
   "sections": [
     {
-      "_id": "otpyt777er",
-      "createdAt": "2026-03-05T06:19:04.963Z",
+      "_id": "home-navbar",
+      "createdAt": "2026-03-13T23:25:38Z",
       "pageId": "wnh9ahk846i",
-      "type": "Hero",
+      "type": "Navbar",
+      "sortOrder": -1,
+      "content": {}
+    },
+    {
+      "_id": "home-hero",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "wnh9ahk846i",
+      "type": "HeroSection",
       "sortOrder": 0,
       "content": {
-        "title": "Live the Astra Lifestyle",
-        "subtitle": "Goutam Valley offers the ultimate blend of luxury and nature.",
-        "backgroundImage": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
+        "titlePart1": "WELCOME TO",
+        "titlePart2": "TATITO DEVELOPERS",
+        "titlePart3": "& PROMOTERS",
+        "subheading": "Complete property solutions for a life of prestige and peace, crafted for the true connoisseur of luxury living.",
+        "bgImage": "https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/Untitled%20design%20(1).png"
       }
     },
     {
@@ -87,6 +122,14 @@
         "heading": "Featured Residences",
         "description": "Explore our hand-picked selection of premium apartments and villas."
       }
+    },
+    {
+      "_id": "about-navbar",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "r3dn5kt6jy",
+      "type": "Navbar",
+      "sortOrder": -1,
+      "content": {}
     },
     {
       "_id": "1a51jj20da3",
@@ -163,6 +206,14 @@
       "pageId": "r3dn5kt6jy"
     },
     {
+      "_id": "about-footer",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "r3dn5kt6jy",
+      "type": "Footer",
+      "sortOrder": 100,
+      "content": {}
+    },
+    {
       "_id": "gw8bmyh3xku",
       "createdAt": "2026-03-05T06:51:18.563Z",
       "pageId": "v5d4k9b87ob",
@@ -178,7 +229,7 @@
       "createdAt": "2026-03-05T06:51:18.563Z",
       "pageId": "4u2p5mowjyx",
       "type": "ProjectExecution",
-      "sortOrder": 10,
+      "sortOrder": 5,
       "content": {
         "heading": "Project Execution",
         "description": "Visionary Minds"
@@ -227,6 +278,292 @@
         "heading": "Project Execution",
         "description": "Visionary Minds"
       }
+    },
+    {
+      "_id": "keqgj0wfdn8",
+      "createdAt": "2026-03-05T12:06:12.427Z",
+      "type": "Testimonials",
+      "sortOrder": 0,
+      "content": {
+        "heading": "What Residents Say",
+        "list": [
+          {
+            "name": "John Doe",
+            "feedback": "Amazing view and service!"
+          }
+        ]
+      },
+      "pageId": "4u2p5mowjyx"
+    },
+    {
+      "_id": "cc0bnq7qvts",
+      "createdAt": "2026-03-05T12:06:17.101Z",
+      "type": "TextContent",
+      "sortOrder": 1,
+      "content": {},
+      "pageId": "4u2p5mowjyx"
+    },
+    {
+      "_id": "6yjzu5m6ey2",
+      "createdAt": "2026-03-05T12:06:18.202Z",
+      "type": "TextContent",
+      "sortOrder": 2,
+      "content": {},
+      "pageId": "4u2p5mowjyx"
+    },
+    {
+      "_id": "liizy4bubv",
+      "createdAt": "2026-03-05T12:06:22.636Z",
+      "type": "ProjectExecution",
+      "sortOrder": 3,
+      "content": {
+        "heading": "Project Execution",
+        "description": "Visionary Minds"
+      },
+      "pageId": "4u2p5mowjyx"
+    },
+    {
+      "_id": "wbq5406c84n",
+      "createdAt": "2026-03-05T12:06:32.858Z",
+      "type": "Hero",
+      "sortOrder": 4,
+      "content": {
+        "title": "Elite Residences",
+        "subtitle": "The peak of luxury.",
+        "backgroundImage": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200"
+      },
+      "pageId": "4u2p5mowjyx"
+    },
+    {
+      "_id": "jqoywmvoibo",
+      "createdAt": "2026-03-12T11:56:37.139Z",
+      "type": "Features",
+      "sortOrder": 2,
+      "content": {
+        "heading": "Our Landmarks",
+        "description": "Experience the perfection of architecture.",
+        "styles": {
+          "paddingTop": 80,
+          "paddingBottom": 80,
+          "bgColor": "#111116"
+        }
+      },
+      "pageId": "wnh9ahk846i"
+    },
+    {
+      "_id": "xj3kh6qs32n",
+      "createdAt": "2026-03-12T11:56:44.161Z",
+      "type": "Amenities",
+      "sortOrder": 3,
+      "content": {
+        "heading": "Elite Amenities",
+        "items": [
+          {
+            "title": "Clubhouse",
+            "icon": "Home"
+          },
+          {
+            "title": "Swimming Pool",
+            "icon": "Droplets"
+          },
+          {
+            "title": "Gymnasium",
+            "icon": "Dumbbell"
+          }
+        ],
+        "styles": {
+          "paddingTop": 80,
+          "paddingBottom": 80,
+          "bgColor": "#F9FAFB"
+        }
+      },
+      "pageId": "wnh9ahk846i"
+    },
+    {
+      "_id": "ql9je61is2s",
+      "createdAt": "2026-03-12T11:59:33.724Z",
+      "type": "Hero",
+      "sortOrder": 6,
+      "content": {
+        "title": "Elite Residences",
+        "subtitle": "The peak of luxury.",
+        "backgroundImage": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200",
+        "styles": {
+          "paddingTop": 120,
+          "paddingBottom": 120,
+          "textAlign": "center",
+          "bgColor": "#0B0B0D",
+          "textColor": "#FFFFFF",
+          "accentColor": "#C6A75E"
+        }
+      },
+      "pageId": "r3dn5kt6jy"
+    },
+    {
+      "_id": "g7xr8g9xyjs",
+      "createdAt": "2026-03-13T07:18:26.669Z",
+      "type": "Gallery",
+      "sortOrder": 4,
+      "content": {
+        "heading": "Interior Excellence",
+        "images": [],
+        "styles": {
+          "paddingTop": 60,
+          "paddingBottom": 60
+        }
+      },
+      "pageId": "wnh9ahk846i"
+    },
+    {
+      "_id": "home-about",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "wnh9ahk846i",
+      "type": "AboutSection",
+      "sortOrder": 5,
+      "content": {
+        "heading": "Crafting Legacies",
+        "body": "Complete property solutions for a life of prestige and peace, crafted for the true connoisseur of luxury living.",
+        "image": "https://images.unsplash.com/photo-1600585154340-be6199f7e009?auto=format&fit=crop&w=1200"
+      }
+    },
+    {
+      "_id": "home-team",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "wnh9ahk846i",
+      "type": "DeveloperTeam",
+      "sortOrder": 6,
+      "content": {}
+    },
+    {
+      "_id": "home-testimonials",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "wnh9ahk846i",
+      "type": "Testimonials",
+      "sortOrder": 7,
+      "content": {
+        "heading": "Voice of Trust"
+      }
+    },
+    {
+      "_id": "home-faq",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "wnh9ahk846i",
+      "type": "FAQ",
+      "sortOrder": 8,
+      "content": {}
+    },
+    {
+      "_id": "home-footer",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "wnh9ahk846i",
+      "type": "Footer",
+      "sortOrder": 9,
+      "content": {}
+    },
+    {
+      "_id": "astra-navbar",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "astra-valley-id",
+      "type": "Navbar",
+      "sortOrder": -1,
+      "content": {}
+    },
+    {
+      "_id": "astra-hero-1",
+      "createdAt": "2026-03-13T22:59:38Z",
+      "pageId": "astra-valley-id",
+      "type": "HeroSection",
+      "sortOrder": 0,
+      "content": {
+        "heading": "Astra Valley",
+        "subheading": "Premium Luxury Living",
+        "bgImage": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "_id": "astra-footer",
+      "createdAt": "2026-03-13T23:25:38Z",
+      "pageId": "astra-valley-id",
+      "type": "Footer",
+      "sortOrder": 100,
+      "content": {}
+    },
+    {
+      "_id": "astra-hero-p1",
+      "createdAt": "2026-03-13T22:59:38Z",
+      "pageId": "astra-valley-p1-id",
+      "type": "HeroSection",
+      "sortOrder": 0,
+      "content": {
+        "heading": "Astra Valley Phase 1",
+        "subheading": "The Evolution of Elegance",
+        "bgImage": "https://images.unsplash.com/photo-1600585154340-be6199f7e009?auto=format&fit=crop&w=1200"
+      }
+    },
+    {
+      "_id": "astra-hero-p2",
+      "createdAt": "2026-03-13T22:59:38Z",
+      "pageId": "astra-valley-p2-id",
+      "type": "HeroSection",
+      "sortOrder": 0,
+      "content": {
+        "heading": "Astra Valley Phase 2",
+        "subheading": "Future Ready Living",
+        "bgImage": "https://images.unsplash.com/photo-1600566753190-17f0bb2a6c3e?auto=format&fit=crop&w=1200"
+      }
+    },
+    {
+      "_id": "3u7r8fsq8xw",
+      "createdAt": "2026-03-13T18:10:03.102Z",
+      "type": "Home Hero",
+      "sortOrder": 6,
+      "content": {
+        "styles": {
+          "paddingTop": 60,
+          "paddingBottom": 60,
+          "bgColor": "#ec0909"
+        }
+      },
+      "pageId": "4u2p5mowjyx"
+    },
+    {
+      "_id": "f3i4lltuepo",
+      "createdAt": "2026-03-13T19:01:05.561Z",
+      "type": "About Us",
+      "sortOrder": 1,
+      "content": {
+        "styles": {
+          "paddingTop": 60,
+          "paddingBottom": 60
+        }
+      },
+      "pageId": "astra-valley-p1-id"
+    },
+    {
+      "_id": "4hgdtkj78ch",
+      "createdAt": "2026-03-13T19:01:19.950Z",
+      "type": "Home Hero",
+      "sortOrder": 2,
+      "content": {
+        "styles": {
+          "paddingTop": 60,
+          "paddingBottom": 60
+        }
+      },
+      "pageId": "astra-valley-p1-id"
+    },
+    {
+      "_id": "hh2n53dfxf9",
+      "createdAt": "2026-03-13T19:01:31.316Z",
+      "type": "Projects",
+      "sortOrder": 3,
+      "content": {
+        "styles": {
+          "paddingTop": 60,
+          "paddingBottom": 60
+        }
+      },
+      "pageId": "astra-valley-p1-id"
     }
   ],
   "users": [],
@@ -291,5 +628,6 @@
       "fileUrl": "https://images.unsplash.com/photo-1541976535035-24bd6582bb75?auto=format&fit=crop&w=800&q=80",
       "fileType": "image/jpeg"
     }
-  ]
+  ],
+  "invoices": []
 }

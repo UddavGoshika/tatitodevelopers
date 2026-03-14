@@ -1,48 +1,60 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Link } from 'react-router-dom';
-import { Ruler, MapPin, DollarSign, ArrowRight as ArrowIcon, Search, Filter, ChevronDown, X, Globe, RotateCcw } from 'lucide-react';
+import { Ruler, MapPin, ArrowRight as ArrowIcon, Search, ChevronDown, X, RotateCcw } from 'lucide-react';
 import { ArchitecturalCurves } from './ui/ArchitecturalCurves';
+import { LOCATION_DATA_RAW } from './statesdis';
 
 const projects = [
   {
     id: 1,
-    name: 'Astra Valley',
+    name: 'Astra Valley Phase 1',
     type: 'Open Plots',
     location: { state: 'Andhra Pradesh', district: 'Visakhapatnam', city: 'Madugula' },
-    image: 'https://images.unsplash.com/photo-1628592102171-0775d2ff0036?q=80&w=2070',
+    image: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/phase1.jpeg',
     link: '/project/astra-valley',
-    sqft: '2,500',
-    price: 650000, // Based on priceDisplay if needed, but keeping existing logic
-    priceDisplay: '6.5L*'
+    sqft: '152-300 SQ YDS',
+    price: 650000,
+    priceDisplay: '6500/-'
   },
   {
     id: 2,
-    name: 'Goutam Valley',
-    type: 'Luxury Plots',
-    location: { state: 'Andhra Pradesh', district: 'Visakhapatnam', city: 'Bheemili' },
-    image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013',
-    link: '/project/goutam-valley',
-    sqft: '3,800',
-    price: 25000000,
-    priceDisplay: '2.5Cr'
+    name: 'Astra Valley Phase 2',
+    type: 'Open Plots',
+    location: { state: 'Andhra Pradesh', district: 'Visakhapatnam', city: 'Madugula' },
+    image: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/phase2.jpeg',
+    link: '/project/astra-valley',
+    sqft: '100 SQ YDS',
+    price: 450000,
+    priceDisplay: '4500/-'
   },
   {
     id: 3,
+    name: 'Goutam Valley',
+    type: 'Open Plots',
+    location: { state: 'Andhra Pradesh', district: 'Visakhapatnam', city: 'Bheemili' },
+    image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013',
+    link: '/project/goutam-valley',
+    sqft: '  100 | 150-300 SQ YDS',
+    price: 25000000,
+    priceDisplay: '25000/-'
+  },
+  {
+    id: 4,
     name: 'The Royal Estate',
-    type: 'Apartments',
+    type: 'Open Plots',
     location: { state: 'Andhra Pradesh', district: 'Visakhapatnam', city: 'Siripuram' },
-    image: 'https://images.unsplash.com/photo-1762245464399-2db6f46c580a?q=80&w=1080',
+    image: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/swiming%20pool.jpg',
     link: '#',
     sqft: '5,000',
     price: 50000000,
     priceDisplay: '5.0Cr'
   },
   {
-    id: 4,
+    id: 5,
     name: 'Green View Farms',
-    type: 'Farms',
+    type: 'Farm Lands',
     location: { state: 'Andhra Pradesh', district: 'Vizianagaram', city: 'Chipurupalle' },
     image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000',
     link: '#',
@@ -51,18 +63,18 @@ const projects = [
     priceDisplay: '80L'
   },
   {
-    id: 5,
-    name: 'Skyline Duplex',
-    type: 'Duplex',
-    location: { state: 'Telangana', district: 'Hyderabad', city: 'Madhapur' },
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070',
+    id: 6,
+    name: 'Gilded Manor',
+    type: 'Individual Houses',
+    location: { state: 'Telangana', district: 'Hyderabad', city: 'Rushikonda' },
+    image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=2000',
     link: '#',
     sqft: '3,200',
     price: 18000000,
     priceDisplay: '1.8Cr'
   },
   {
-    id: 6,
+    id: 7,
     name: 'Imperial Villas',
     type: 'Villas',
     location: { state: 'Telangana', district: 'Hyderabad', city: 'Gachibowli' },
@@ -74,13 +86,12 @@ const projects = [
   }
 ];
 
-const categories = ['All', 'Astra Valley', 'Goutam Valley', 'Apartments', 'Open Plots (Royal Estates)', 'Villas', 'Duplex', 'Farms'];
+const categories = ['All', 'Open Plots', 'Astra Valley', 'Apartments', 'Villas', 'Individual Houses', 'Farm Lands', 'Interiors'];
 
-const priceRanges = [
-  { label: 'All Prices', min: 0, max: Infinity },
-  { label: 'Under 1Cr', min: 0, max: 10000000 },
-  { label: '1Cr - 2.5Cr', min: 10000000, max: 25000000 },
-  { label: 'Above 2.5Cr', min: 25000000, max: Infinity }
+const sortOptions = [
+  { label: 'All', value: 'all' },
+  { label: 'High to Low', value: 'high-low' },
+  { label: 'Low to High', value: 'low-high' }
 ];
 
 export function Projects() {
@@ -93,8 +104,7 @@ export function Projects() {
   const [selectedCity, setSelectedCity] = useState('All Cities');
   const [selectedPincode, setSelectedPincode] = useState('All');
 
-  const [activePriceRange, setActivePriceRange] = useState(priceRanges[0]);
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [selectedSort, setSelectedSort] = useState(sortOptions[0]);
 
   // Local Search States for Filters
   const [stateSearch, setStateSearch] = useState('');
@@ -102,25 +112,60 @@ export function Projects() {
   const [citySearch, setCitySearch] = useState('');
   const [pincodeSearch, setPincodeSearch] = useState('');
   const [categorySearch, setCategorySearch] = useState('');
+  const [isPincodeLoading, setIsPincodeLoading] = useState(false);
 
-  // Derive Location Options based on selection
-  const availableStates = useMemo(() => ['All States', ...new Set(projects.map(p => p.location.state))], []);
+  // Derive Location Options based on selection - using LOCATION_DATA_RAW for all states/districts/cities
+  const allStates = Object.keys(LOCATION_DATA_RAW);
+  const availableStates = useMemo(() => ['All States', ...allStates], []);
 
   const availableDistricts = useMemo(() => {
-    const filtered = projects.filter(p => selectedState === 'All States' || p.location.state === selectedState);
-    return ['All Districts', ...new Set(filtered.map(p => p.location.district))];
+    if (selectedState === 'All States') return ['All Districts'];
+    return ['All Districts', ...Object.keys(LOCATION_DATA_RAW[selectedState] || {}).sort()];
   }, [selectedState]);
 
   const availableCities = useMemo(() => {
-    const filtered = projects.filter(p =>
-      (selectedState === 'All States' || p.location.state === selectedState) &&
-      (selectedDistrict === 'All Districts' || p.location.district === selectedDistrict)
-    );
-    return ['All Cities', ...new Set(filtered.map(p => p.location.city))];
+    if (selectedState === 'All States' || selectedDistrict === 'All Districts') return ['All Cities'];
+    return ['All Cities', ...(LOCATION_DATA_RAW[selectedState]?.[selectedDistrict] || []).sort()];
   }, [selectedState, selectedDistrict]);
 
-  const filteredProjects = useMemo(() => {
-    return projects.filter(project => {
+  // Pincode Auto-fill Logic
+  useEffect(() => {
+    const fetchPincodeDetails = async () => {
+      if (pincodeSearch.length === 6 && !isNaN(Number(pincodeSearch))) {
+        setIsPincodeLoading(true);
+        try {
+          const response = await fetch(`https://api.postalpincode.in/pincode/${pincodeSearch}`);
+          const result = await response.json();
+          if (result[0].Status === 'Success' && result[0].PostOffice) {
+            const data = result[0].PostOffice[0];
+            const stateKey = Object.keys(LOCATION_DATA_RAW).find(
+              k => k.toLowerCase() === data.State?.toLowerCase()
+            );
+            if (stateKey) {
+              setSelectedState(stateKey);
+              const districts = LOCATION_DATA_RAW[stateKey] || {};
+              const districtKey = Object.keys(districts).find(
+                k => k.toLowerCase() === data.District?.toLowerCase()
+              );
+              if (districtKey) {
+                setSelectedDistrict(districtKey);
+              }
+            }
+            if (data.Name) setSelectedCity(data.Name);
+            setSelectedPincode(pincodeSearch);
+          }
+        } catch (error) {
+          console.error('Error fetching pincode details:', error);
+        } finally {
+          setIsPincodeLoading(false);
+        }
+      }
+    };
+    fetchPincodeDetails();
+  }, [pincodeSearch]);
+
+  const filteredAndSortedProjects = useMemo(() => {
+    let result = projects.filter(project => {
       const matchesSearch = project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         project.location.city.toLowerCase().includes(searchQuery.toLowerCase());
 
@@ -129,10 +174,6 @@ export function Projects() {
         matchesCategory = true;
       } else if (activeCategory === 'Astra Valley') {
         matchesCategory = project.name === 'Astra Valley';
-      } else if (activeCategory === 'Goutam Valley') {
-        matchesCategory = project.name === 'Goutam Valley';
-      } else if (activeCategory === 'Open Plots (Royal Estates)') {
-        matchesCategory = project.name === 'The Royal Estate' || project.type === 'Luxury Plots';
       } else {
         matchesCategory = project.type === activeCategory;
       }
@@ -141,11 +182,17 @@ export function Projects() {
       const matchesDistrict = selectedDistrict === 'All Districts' || project.location.district === selectedDistrict;
       const matchesCity = selectedCity === 'All Cities' || project.location.city === selectedCity;
 
-      const matchesPrice = project.price >= activePriceRange.min && project.price <= activePriceRange.max;
-
-      return matchesSearch && matchesCategory && matchesState && matchesDistrict && matchesCity && matchesPrice;
+      return matchesSearch && matchesCategory && matchesState && matchesDistrict && matchesCity;
     });
-  }, [searchQuery, activeCategory, selectedState, selectedDistrict, selectedCity, activePriceRange]);
+
+    if (selectedSort.value === 'high-low') {
+      result.sort((a, b) => b.price - a.price);
+    } else if (selectedSort.value === 'low-high') {
+      result.sort((a, b) => a.price - b.price);
+    }
+
+    return result;
+  }, [searchQuery, activeCategory, selectedState, selectedDistrict, selectedCity, selectedSort]);
 
   return (
     <section id="projects" className="py-16 px-8 relative overflow-hidden bg-[#0B0B0D]">
@@ -171,14 +218,14 @@ export function Projects() {
           className="text-center mb-16"
         >
           {/* <span className="text-[#C6A75E] tracking-[6px] text-xs font-bold uppercase mb-4 block"></span> */}
-          <h2 className="text-4xl md:text-5xl mb-6 text-[#C6A75E]" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl mb-6 text-[#C6A75E]" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
             Tatito Developers & Promoters          </h2>
           <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#C6A75E] to-transparent mx-auto" />
         </motion.div>
 
         {/* 1. LUXURY FILTER SYSTEM - RESTRUCTURED GRID */}
         <div className="mb-20">
-          <div className="bg-white/[0.03] backdrop-blur-2xl border border-[#C6A75E]/30 rounded-[3rem] p-8 md:p-12 shadow-2xl overflow-hidden relative group">
+          <div className="bg-white/[0.03] backdrop-blur-2xl border border-[#C6A75E]/30 rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 shadow-2xl overflow-visible relative group">
             {/* Subtle inner glow */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(198,167,94,0.05)_0%,transparent_50%)] pointer-events-none" />
 
@@ -303,18 +350,24 @@ export function Projects() {
                       <span className="text-[9px] tracking-[2px] uppercase font-bold text-[#F5F5F5] truncate">{selectedPincode === 'All' ? 'Pincode' : selectedPincode}</span>
                       <ChevronDown className="w-3 h-3 text-[#C6A75E]" />
                     </div>
-                    <div className="absolute top-full left-0 mt-2 w-full min-w-[180px] bg-[#111113]/95 border border-[#C6A75E]/30 rounded-xl opacity-0 invisible group-hover/filter:opacity-100 group-hover/filter:visible transition-all duration-500 z-[100] shadow-2xl p-2 max-h-[300px] overflow-hidden flex flex-col backdrop-blur-3xl">
+                    <div className="absolute top-full left-0 mt-2 w-full min-w-[220px] bg-[#111113]/95 border border-[#C6A75E]/30 rounded-xl opacity-0 invisible group-hover/filter:opacity-100 group-hover/filter:visible transition-all duration-500 z-[100] shadow-2xl p-2 max-h-[300px] overflow-hidden flex flex-col backdrop-blur-3xl">
                       <div className="p-2 border-b border-white/5 mb-1 relative">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3 h-3 text-[#C6A75E]/40" />
+                        <Search className={`absolute left-4 top-1/2 -translate-y-1/2 w-3 h-3 text-[#C6A75E]/40 ${isPincodeLoading ? 'animate-spin' : ''}`} />
                         <input
                           type="text"
                           placeholder="Search Pin..."
                           value={pincodeSearch}
                           onChange={(e) => setPincodeSearch(e.target.value)}
+                          maxLength={6}
                           className="w-full bg-white/[0.03] border border-white/5 rounded-lg py-1.5 pl-8 pr-3 text-[8px] tracking-[1px] text-[#F5F5F5] focus:outline-none focus:border-[#C6A75E]/20"
                         />
                       </div>
                       <div className="overflow-y-auto custom-scrollbar flex-grow p-1">
+                        {isPincodeLoading && (
+                          <div className="text-center py-4">
+                            <span className="text-[8px] text-[#C6A75E] animate-pulse uppercase tracking-[2px]">Locating...</span>
+                          </div>
+                        )}
                         {['All', '530001', '530017', '530045', '531162', '500081'].filter(p => p.includes(pincodeSearch)).map(pin => (
                           <button
                             key={pin}
@@ -383,17 +436,17 @@ export function Projects() {
 
                   <div className="relative group/filter">
                     <div className="flex items-center justify-between px-6 py-3 bg-white/[0.05] border border-[#C6A75E]/20 rounded-xl cursor-pointer hover:border-[#C6A75E]/60 transition-all duration-300">
-                      <span className="text-[9px] tracking-[2px] uppercase font-bold text-[#F5F5F5]">{activePriceRange.label}</span>
+                      <span className="text-[9px] tracking-[2px] uppercase font-bold text-[#F5F5F5]">{selectedSort.label}</span>
                       <ChevronDown className="w-3 h-3 text-[#C6A75E]" />
                     </div>
-                    <div className="absolute top-full left-0 mt-2 w-full min-w-[200px] bg-[#111113] border border-[#C6A75E]/20 rounded-xl opacity-0 invisible group-hover/filter:opacity-100 group-hover/filter:visible transition-all duration-500 z-[100] shadow-2xl p-2">
-                      {priceRanges.map((range) => (
+                    <div className="absolute top-full left-0 mt-2 w-full min-w-[200px] bg-[#111113]/95 border border-[#C6A75E]/30 rounded-xl opacity-0 invisible group-hover/filter:opacity-100 group-hover/filter:visible transition-all duration-500 z-[100] shadow-2xl p-2 flex flex-col backdrop-blur-3xl">
+                      {sortOptions.map((option) => (
                         <button
-                          key={range.label}
-                          onClick={() => setActivePriceRange(range)}
-                          className={`w-full text-left px-5 py-3 rounded-lg text-[9px] tracking-[2px] uppercase font-bold transition-colors ${activePriceRange.label === range.label ? 'bg-[#C6A75E] text-black' : 'text-[#7A7A7A] hover:bg-white/5 hover:text-[#C6A75E]'}`}
+                          key={option.label}
+                          onClick={() => setSelectedSort(option)}
+                          className={`w-full text-left px-5 py-3 rounded-lg text-[9px] tracking-[2px] uppercase font-bold transition-all ${selectedSort.label === option.label ? 'bg-[#C6A75E] text-black' : 'text-[#7A7A7A] hover:bg-white/5 hover:text-[#C6A75E]'}`}
                         >
-                          {range.label}
+                          {option.label}
                         </button>
                       ))}
                     </div>
@@ -408,7 +461,8 @@ export function Projects() {
                   <div className="h-[1px] flex-grow bg-gradient-to-r from-[#C6A75E]/40 to-transparent" />
                 </div>
 
-                <div className="flex gap-3">
+
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-grow">
                     <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#C6A75E]/60" />
                     <input
@@ -425,45 +479,57 @@ export function Projects() {
                     )}
                   </div>
 
-                  <button className="flex items-center justify-center px-12 py-4 bg-gradient-to-r from-[#C6A75E] to-[#B8964B] text-black text-[10px] tracking-[4px] font-black rounded-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 shadow-[0_10px_30px_rgba(198,167,94,0.2)] uppercase whitespace-nowrap">
-                    Search
-                  </button>
+                  <div className="flex gap-3">
+                    <button className="flex-1 flex items-center justify-center px-8 md:px-12 py-4 bg-gradient-to-r from-[#C6A75E] to-[#B8964B] text-black text-[10px] tracking-[4px] font-black rounded-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 shadow-[0_10px_30px_rgba(198,167,94,0.2)] uppercase whitespace-nowrap">
+                      Search
+                    </button>
 
-                  <button
-                    onClick={() => {
-                      setSelectedState('Andhra Pradesh');
-                      setSelectedDistrict('All Districts');
-                      setSelectedCity('All Cities');
-                      setSelectedPincode('All');
-                      setActiveCategory('All Properties');
-                      setActivePriceRange(priceRanges[0]);
-                      setSearchQuery('');
-                    }}
-                    className="p-4 border border-[#C6A75E]/20 rounded-xl text-[#7A7A7A] hover:text-[#C6A75E] hover:border-[#C6A75E]/60 transition-all group"
-                    title="Reset Filters"
-                  >
-                    <RotateCcw className="w-5 h-5 group-hover:rotate-[-180deg] transition-transform duration-700" />
-                  </button>
+                    <button
+                      onClick={() => {
+                        setSelectedState('Andhra Pradesh');
+                        setSelectedDistrict('All Districts');
+                        setSelectedCity('All Cities');
+                        setSelectedPincode('All');
+                        setActiveCategory('All');
+                        setSelectedSort(sortOptions[0]);
+                        setSearchQuery('');
+                      }}
+                      className="p-4 border border-[#C6A75E]/20 rounded-xl text-[#7A7A7A] hover:text-[#C6A75E] hover:border-[#C6A75E]/60 transition-all group"
+                      title="Reset Filters"
+                    >
+                      <RotateCcw className="w-5 h-5 group-hover:rotate-[-180deg] transition-transform duration-700" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
 
-        {/* Investment-Grade Project Cards Grid */}
+
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="mb-10 pl-4"
+        >
+          <span className="text-[#C6A75E] text-[11px] tracking-[5px] uppercase font-black px-6 py-2 border-l border-[#C6A75E]/40 bg-white/[0.02]">
+            Showing Results : {filteredAndSortedProjects.length}
+          </span>
+        </motion.div>
+
+
+
         <AnimatePresence mode='popLayout'>
-          <motion.div
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
-          >
-            {filteredProjects.map((project, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            {filteredAndSortedProjects.map((project, index) => (
               <motion.div
                 key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
               >
                 <Link
                   to={project.link}
@@ -488,11 +554,19 @@ export function Projects() {
                     <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/60 to-transparent z-10" />
 
                     {/* Price Badge */}
-                    <div className="absolute bottom-6 right-6 z-20">
-                      <span className="px-5 py-2 bg-[#C6A75E] text-black text-[12px] tracking-[2px] font-black shadow-xl">
-                        {project.priceDisplay}
-                      </span>
-                    </div>
+                    {(project.name === 'Astra Valley Phase 1' || project.name === 'Astra Valley Phase 2' || project.name === 'Goutam Valley') ? (
+                      <div className="absolute bottom-6 right-6 z-20">
+                        <span className="px-5 py-2 bg-[#C6A75E] text-black text-[12px] tracking-[2px] font-black shadow-xl">
+                          {project.priceDisplay}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="absolute bottom-6 right-6 z-20">
+                        <span className="px-5 py-2 bg-[#C6A75E] text-black text-[11px] tracking-[3px] font-black shadow-xl uppercase italic">
+                          Coming Soon
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Content Panel */}
@@ -509,16 +583,18 @@ export function Projects() {
                           {project.location.city}, {project.location.district}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Ruler className="w-3.5 h-3.5 text-[#C6A75E]" />
-                        <span className="text-[10px] tracking-[2px] uppercase font-medium">{project.sqft} SQ FT</span>
-                      </div>
+                      {(project.name === 'Astra Valley' || project.name === 'Goutam Valley') && (
+                        <div className="flex items-center gap-2">
+                          <Ruler className="w-3.5 h-3.5 text-[#C6A75E]" />
+                          <span className="text-[10px] tracking-[2px] uppercase font-medium">{project.sqft}</span>
+                        </div>
+                      )}
                     </div>
 
                     {/* Actions */}
                     <div className="flex items-center justify-between border-t border-white/5 pt-6">
                       <span className="text-[9px] tracking-[4px] font-bold text-[#F5F5F5] group-hover:text-[#C6A75E] transition-all duration-500">
-                        ANALYZE INVESTMENT
+                        {(project.name === 'Astra Valley Phase 1' || project.name === 'Astra Valley Phase 2' || project.name === 'Goutam Valley') ? 'Click here to Know ABout the Project' : 'COMING SOON'}
                       </span>
                       <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#C6A75E] transition-all duration-500">
                         <ArrowIcon className="w-4 h-4 text-[#7A7A7A] group-hover:text-[#C6A75E] transition-all duration-500" />
@@ -528,11 +604,11 @@ export function Projects() {
                 </Link>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </AnimatePresence>
 
         {/* Empty State */}
-        {filteredProjects.length === 0 && (
+        {filteredAndSortedProjects.length === 0 && (
           <div className="py-40 text-center">
             <h3 className="text-2xl text-[#C6A75E] font-serif mb-4">No Matching Estates</h3>
             <p className="text-[#7A7A7A] text-sm uppercase tracking-[4px]">Adjust your filters to refine your search</p>

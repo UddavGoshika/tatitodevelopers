@@ -6,19 +6,19 @@ import { ArchitecturalCurves } from './ui/ArchitecturalCurves';
 const initialTestimonials = [
   {
     id: 1,
-    name: 'Alexander Rossi',
+    name: 'Krishna Chilvari',
     role: 'CEO, Rossi Enterprises',
     text: 'The architectural precision and commitment to luxury shown by TATITO is unlike anything else in the market. Every detail of my residence was considered with investment integrity in mind.',
   },
   {
     id: 2,
-    name: 'Elena Vance',
+    name: 'Prasad Benny',
     role: 'Managing Partner, Vance & Co.',
     text: 'We chose Astra Valley for its unique blend of security and open-concept elegance. The return on enjoyment and investment has surpassed all expectations.',
   },
   {
     id: 3,
-    name: 'Marcus Thorne',
+    name: 'Mounika Reddy',
     role: 'Tech Entreprenuer',
     text: 'Investing with Tatito was the best decision for my family\'s future. The transparency and quality are unmatched in the region.',
   }
@@ -98,7 +98,7 @@ export function Testimonials() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 flex flex-col items-center"
         >
-          <span className="text-[#C6A75E] tracking-[10px] text-[10px] font-black mb-4 block uppercase opacity-60">Echoes of Excellence</span>
+          {/* <span className="text-[#C6A75E] tracking-[10px] text-[10px] font-black mb-4 block uppercase opacity-60">Echoes of Excellence</span> */}
           <h2 className="text-3xl md:text-5xl mb-6 text-[#F5F5F5]" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
             Elite <span className="text-[#C6A75E] italic">Testimonials</span>
           </h2>

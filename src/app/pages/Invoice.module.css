@@ -1,0 +1,408 @@
+.invoiceOuterContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: transparent;
+    padding: 0 20px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #333;
+    width: 100%;
+}
+
+.invoiceWrapper {
+    width: 210mm;
+    min-height: 297mm;
+    background-color: #fff;
+    padding: 18mm 20mm;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.watermarkContainer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.watermarkImg {
+    width: 1300px;
+    height: auto;
+    object-fit: contain;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 210mm;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 10px 20px;
+    background-color: #C6A75E;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #a68b4c;
+}
+
+.btnSecondary {
+    background-color: #333;
+}
+
+.btnSecondary:hover {
+    background-color: #111;
+}
+
+.itemActions {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+}
+
+.actionBtn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    color: #fff;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.actionBtn:hover {
+    transform: scale(1.1);
+}
+
+.addBtn {
+    background-color: #28a745;
+}
+
+.removeBtn {
+    background-color: #dc3545;
+}
+
+
+
+.topLogoRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #060606;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.brandLogo {
+    flex: 1;
+}
+
+.logoContainer {
+    /* background-color: #111113; */
+    padding: 0 10px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.invoiceLogoImg {
+    height: 120px;
+    width: auto;
+    object-fit: contain;
+}
+
+.invoiceTitleContainer {
+    flex: 1;
+    text-align: right;
+}
+
+.mainTitle {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 5px 0;
+}
+
+.subTitle {
+    font-size: 12px;
+    color: #777;
+    margin: 0;
+}
+
+.addressesGrid {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.addressBlock {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.blockHeading {
+    font-size: 16px;
+    color: #000;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.labelUnderline {
+    text-decoration: underline;
+}
+
+.goldText {
+    color: #333;
+}
+
+.sellerName {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.buyerName {
+    font-weight: bold;
+}
+
+.editableInput,
+.editableTextarea {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #fafafa;
+    color: #333;
+    transition: border-color 0.2s;
+}
+
+.editableTextarea {
+    min-height: 24px;
+    line-height: 1.4;
+    display: block;
+    resize: none;
+}
+
+.editableInput:focus {
+    outline: none;
+    border-color: #070707;
+    background-color: #fff;
+}
+
+.previewText {
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    display: inline-block;
+    width: 100%;
+}
+
+.metaInfoGrid {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgba(249, 249, 249, 0.6);
+    backdrop-filter: blur(2px);
+    padding: 15px 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    border-left: 4px solid #000;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.metaLeft,
+.metaRight {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.amazonTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.amazonTable th,
+.amazonTable td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.amazonTable th {
+    background-color: #f4f4f4;
+    color: #333;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.amazonTable tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.itemMajor {
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.itemMinor {
+    color: #666;
+    margin: 0;
+}
+
+.packageLabel {
+    display: inline-block;
+    background-color: #eee;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.totalRow td {
+    background-color: rgba(249, 249, 249, 0.6);
+    font-size: 16px;
+    border-top: 2px solid #090908;
+}
+
+.totalAmountGold,
+.totalAmountGold input {
+    color: #080808 !important;
+    font-weight: 600 !important;
+    font-size: 24px !important;
+}
+
+.bottomLayoutContainer {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+    margin-top: -10px;
+    gap: 15px;
+}
+
+.amountWordsRow {
+    background-color: rgba(244, 244, 244, 0.6);
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.amountWordsRow p {
+    margin: 0;
+}
+
+.goldTextRow {
+    color: #050505;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wordsValue {
+    font-weight: bold;
+    text-transform: capitalize;
+    font-size: 14px;
+}
+
+.signatureRow {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.signLeft,
+.signRight {
+    font-size: 12px;
+    color: #555;
+}
+
+.signRight {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.sellerStamp {
+    font-weight: bold;
+    margin: 0;
+    font-size: 14px;
+}
+
+.signatureArea {
+    height: 60px;
+    width: 150px;
+    border-bottom: 1px solid #333;
+    margin: -5px 0 5px 0;
+    /* Pulled up to remove gap */
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.signImg {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.authorized {
+    font-weight: bold;
+    color: #333;
+}
+
+.bottomDisclaimer {
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    font-size: 10px;
+    color: #777;
+    text-align: center;
+}
+
+.bottomDisclaimer p {
+    margin: 0 0 5px 0;
+}

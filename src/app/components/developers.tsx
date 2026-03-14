@@ -1,22 +1,25 @@
 import { motion } from 'motion/react';
-import { Linkedin, Twitter, Instagram } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { ArchitecturalCurves } from './ui/ArchitecturalCurves';
 
 const developers = [
+
+
   {
     id: 1,
-    name: 'Jonathan Sterling',
-    role: 'Managing Director',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1080',
-    signature: 'J. Sterling'
-  },
+    name: 'Manoj Kumar Vanam',
+    role: 'Founder & CEO of Tatito Projects',
+    image: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/WhatsApp%20Image%202026-03-11%20at%2010.05.58%20AM.jpeg',
+    description: 'Visionary architect of the Tatito legacy, driving the strategic expansion of luxury real estate portfolios across the region.'
+  }
+  ,
+
   {
     id: 2,
-    name: 'Victoria Chen',
-    role: 'Chief Architect',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1080',
-    signature: 'V. Chen'
+    name: 'KASI KALYAN VANAM',
+    role: 'CoFounder',
+    image: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/SIR123.jpeg',
+    description: 'Leading operational excellence and project lifecycle management, ensuring every Tatito development meets the global standards of prestige.'
   }
 ];
 
@@ -37,13 +40,13 @@ export function Developers() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-[#C6A75E] tracking-[6px] text-xs font-bold uppercase mb-4 block">Leadership</span>
+          <span className="text-[#C6A75E] tracking-[6px] text-xs font-bold uppercase mb-4 block"></span>
           <h2 className="text-4xl md:text-5xl mb-6 text-[#C6A75E]" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
-            Visionary Developers
+            Visionary Leadership
           </h2>
           <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#C6A75E] to-transparent mx-auto mt-6" />
         </motion.div>
@@ -62,11 +65,11 @@ export function Developers() {
               {/* Circular Profile with Gold Frame & Halo Glow */}
               <div className="relative mb-12">
                 {/* Gold Halo Glow (Hover Reactive) */}
-                <div className="absolute -inset-4 rounded-full bg-[#C6A75E]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 blur-2xl" />
+                <div className="absolute -inset-4 rounded-3xl bg-[#C6A75E]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 blur-2xl" />
 
                 {/* Main Profile Image */}
-                <div className="relative w-64 h-64 rounded-full overflow-hidden border border-[#C6A75E]/30 p-2 z-10 group-hover:border-[#C6A75E] transition-all duration-700 hover:shadow-[0_0_50px_rgba(198,167,94,0.3)]">
-                  <div className="w-full h-full rounded-full overflow-hidden bg-[#0B0B0D]">
+                <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-3xl overflow-hidden border border-[#C6A75E]/30 p-2 z-10 group-hover:border-[#C6A75E] transition-all duration-700 hover:shadow-[0_0_50px_rgba(198,167,94,0.3)]">
+                  <div className="w-full h-full  rounded-2xl overflow-hidden bg-[#0B0B0D]">
                     <ImageWithFallback
                       src={developer.image}
                       alt={developer.name}
@@ -77,7 +80,7 @@ export function Developers() {
 
                 {/* Decorative Signature Concept Hover Text */}
                 <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-1000">
-                  <span className="text-[#C6A75E] text-4xl italic" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400 }}>{developer.signature}</span>
+                  <span className="text-[#C6A75E] text-4xl italic" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400 }}></span>
                 </div>
               </div>
 
@@ -93,8 +96,13 @@ export function Developers() {
                 </div>
 
                 <p className="max-w-xs text-[#7A7A7A] text-sm leading-relaxed font-light group-hover:text-[#B5B5B5] transition-colors duration-500" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                  Driving architectural revolution through a meticulous commitment to timeless luxury and investment integrity.
+                  {developer.description}
                 </p>
+
+
+                <p className="max-w-xs text-[#7A7A7A] text-sm leading-relaxed font-light group-hover:text-[#B5B5B5] transition-colors duration-500" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                </p>
+
 
               </div>
             </motion.div>
@@ -104,7 +112,7 @@ export function Developers() {
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.1 }}
           className="mt-20 border-t border-[#C6A75E]/10 pt-16"
         >
           <div className="text-center mb-16">
@@ -112,31 +120,50 @@ export function Developers() {
             <div className="w-12 h-[1px] bg-[#C6A75E] mx-auto mt-4" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { name: 'Marcus Aurelius', role: 'Operations', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400' },
-              { name: 'Sarah Jenkins', role: 'Support', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400' },
-              { name: 'David Chen', role: 'Finance', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400' },
-              { name: 'Elena Rodriguez', role: 'Marketing', img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400' }
-            ].map((member, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group relative overflow-hidden rounded-2xl aspect-[4/5]"
-              >
-                <img src={member.img} alt={member.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60" />
+          <div className="relative overflow-hidden">
+            <motion.div
+              className="flex flex-nowrap w-max gap-8 hide-scrollbar"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                ease: "linear",
+                duration: 40,
+                repeat: Infinity,
+              }}
+            >
+              {[
+                { name: 'Pavan Kumar Dasari', role: ' Partner of Tatito Developers and Promoters ', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/pavan%20sir.jpeg' },
+                { name: 'Bala Krishna', role: 'Frontend Developer ', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
 
-                {/* SLIDE OUT INFO */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-black/60 backdrop-blur-md">
-                  <h4 className="text-lg text-white font-bold">{member.name}</h4>
-                  <p className="text-[#C6A75E] text-[10px] tracking-[2px] uppercase">{member.role}</p>
-                </div>
-              </motion.div>
-            ))}
+                { name: 'Boini SriHari', role: 'Frontend Developer', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/hari.jpeg' },
+                { name: 'Prasad Benny', role: 'Frontend Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+
+                { name: 'Swathi', role: 'Frontend Developer', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/swathi.jpeg' },
+                { name: 'Mounika Reddy', role: 'Frontend Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+
+                { name: 'Uddav Goshika', role: 'Full Stack Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/uddav.jpg' },
+                { name: 'Pradeep', role: 'Full Stack Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+
+                { name: 'Chandini', role: 'Full Stack Developer', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/chandini.jpeg' },
+                { name: 'Bhanu Teja', role: 'Ui/Ux Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+                { name: 'Pavan Pappula', role: 'DataBase Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/1746630615552.jpg' },
+                // Duplicate for seamless loop
+
+                { name: 'Pradeep', role: 'Full Stack Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },].map((member, i) => (
+                  <div
+                    key={i}
+                    className="w-[220px] md:w-[240px] group relative overflow-hidden rounded-2xl aspect-[3/4] bg-[#161618] border border-white/5"
+                  >
+                    <img src={member.img} alt={member.name} className="w-full h-full object-cover transition-all duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60" />
+
+                    {/* SLIDE OUT INFO */}
+                    <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-black/60 backdrop-blur-md">
+                      <h4 className="text-lg text-white font-bold">{member.name}</h4>
+                      <p className="text-[#C6A75E] text-[10px] tracking-[2px] uppercase">{member.role}</p>
+                    </div>
+                  </div>
+                ))}
+            </motion.div>
           </div>
         </motion.div>
       </div>

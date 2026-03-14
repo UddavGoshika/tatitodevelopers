@@ -1,15 +1,15 @@
 import { motion } from 'motion/react';
 import {
-    Diamond, MapPin, ShieldCheck, Globe,
-    TrendingUp, BarChart3, Gem, PieChart, Landmark,
-    Map, Building2, Palmtree, House, LayoutGrid, Compass,
-    Users, Briefcase, GraduationCap, HeartPulse, Mail,
+    MapPin,
+    Gem,
+    Map, Building2, Palmtree, LayoutGrid, Compass,
+    Briefcase, Mail,
     CreditCard, Search, FileCheck, PhoneCall, Key,
-    Leaf, Sprout, Calendar
+    Leaf, Calendar
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { Projects } from '../components/projects';
+import { Projects } from '../components/Projects';
 import { ArchitecturalCurves } from '../components/ui/ArchitecturalCurves';
 
 export default function AboutPage() {
@@ -46,45 +46,7 @@ export default function AboutPage() {
                 <div className="max-w-[1440px] mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                         {/* Leader 1: Ravikumar */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="bg-white/[0.02] border border-[#C6A75E]/30 p-10 group hover:border-[#C6A75E] transition-all duration-700 relative overflow-hidden"
-                        >
-                            <div className="flex flex-col md:flex-row gap-10">
-                                <div className="w-full md:w-[280px] shrink-0">
-                                    <div className="aspect-[4/5] bg-neutral-900 border border-white/10 overflow-hidden relative rounded-2xl">
-                                        <img
-                                            src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?q=80&w=1200"
-                                            className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-110 group-hover:opacity-80 transition-all duration-700 mix-blend-luminosity"
-                                            alt="Ravikumar"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                                    </div>
-                                </div>
-                                <div className="space-y-6 flex-1 pt-4">
-                                    <div>
-                                        <span className="text-[#C6A75E] text-[10px] tracking-[6px] font-black uppercase mb-2 block">Executive Director</span>
-                                        <h3 className="text-4xl font-serif text-white mb-2">Ravikumar</h3>
-                                        <div className="flex items-center gap-3 text-[#B5B5B5]/60 text-xs tracking-widest uppercase">
-                                            <Briefcase className="w-4 h-4 text-[#C6A75E]" /> Strategic Growth
-                                        </div>
-                                    </div>
-                                    <div className="space-y-4">
-                                        <div className="flex items-center gap-3 text-sm text-[#7A7A7A]">
-                                            <PhoneCall className="w-4 h-4 text-[#C6A75E]/50" /> +91 XXXXX XXXXX
-                                        </div>
-                                        <div className="flex items-center gap-3 text-sm text-[#7A7A7A]">
-                                            <Mail className="w-4 h-4 text-[#C6A75E]/50" /> contact@tatitoprojects.com
-                                        </div>
-                                    </div>
-                                    <p className="text-[#B5B5B5] text-sm leading-relaxed italic font-light font-serif">
-                                        "At TATITO, we don't just develop land; we curate the very foundations of high-net-worth lifestyles. Our focus remains absolute on transparency and structural integrity."
-                                    </p>
-                                </div>
-                            </div>
-                        </motion.div>
+
 
                         {/* Leader 2: Vanam Manoj Kumar */}
                         <motion.div
@@ -97,8 +59,8 @@ export default function AboutPage() {
                                 <div className="w-full md:w-[280px] shrink-0">
                                     <div className="aspect-[4/5] bg-neutral-900 border border-white/10 overflow-hidden relative rounded-2xl">
                                         <img
-                                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200"
-                                            className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-110 group-hover:opacity-80 transition-all duration-700 mix-blend-luminosity"
+                                            src="https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/WhatsApp%20Image%202026-03-11%20at%2010.05.58%20AM.jpeg"
+                                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 group-hover:opacity-80 transition-all duration-700"
                                             alt="Manoj Kumar"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
@@ -129,6 +91,50 @@ export default function AboutPage() {
                                 </div>
                             </div>
                         </motion.div>
+
+
+
+                        <motion.div
+                            initial={{ opacity: 0, x: -50 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            className="bg-white/[0.02] border border-[#C6A75E]/30 p-10 group hover:border-[#C6A75E] transition-all duration-700 relative overflow-hidden"
+                        >
+                            <div className="flex flex-col md:flex-row gap-10">
+                                <div className="w-full md:w-[280px] shrink-0">
+                                    <div className="aspect-[4/5] bg-neutral-900 border border-white/10 overflow-hidden relative rounded-2xl">
+                                        <img
+                                            src="https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/SIR123.jpeg"
+                                            className="absolute inset-0 w-full h-full object-cover  group-hover:scale-110 group-hover:opacity-80 transition-all duration-700"
+                                            alt="Ravikumar"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                                    </div>
+                                </div>
+                                <div className="space-y-6 flex-1 pt-4">
+                                    <div>
+                                        <span className="text-[#C6A75E] text-[10px] tracking-[6px] font-black uppercase mb-2 block">Executive Director</span>
+                                        <h3 className="text-4xl font-serif text-white mb-2">KASI KALYAN VANAM</h3>
+                                        <div className="flex items-center gap-3 text-[#B5B5B5]/60 text-xs tracking-widest uppercase">
+                                            <Briefcase className="w-4 h-4 text-[#C6A75E]" /> Co founder
+                                        </div>
+                                    </div>
+                                    <div className="space-y-4">
+                                        {/* <div className="flex items-center gap-3 text-sm text-[#7A7A7A]">
+                                            <PhoneCall className="w-4 h-4 text-[#C6A75E]/50" /> +91 94400 86689
+                                        </div> */}
+                                        <div className="flex items-center gap-3 text-sm text-[#7A7A7A]">
+                                            <Mail className="w-4 h-4 text-[#C6A75E]/50" /> contact@tatitoprojects.com
+                                        </div>
+                                    </div>
+                                    <p className="text-[#B5B5B5] text-sm leading-relaxed italic font-light font-serif">
+                                        "At TATITO, we don't just develop land; we curate the very foundations of high-net-worth lifestyles. Our focus remains absolute on transparency and structural integrity."
+                                    </p>
+                                </div>
+                            </div>
+                        </motion.div>
+
+
                     </div>
                 </div>
             </section>
@@ -139,11 +145,11 @@ export default function AboutPage() {
             <section className="py-20 relative overflow-hidden bg-black/40">
                 <div className="max-w-[1440px] mx-auto px-8 mb-12 flex justify-between items-end">
                     <div>
-                        <span className="text-[#C6A75E] tracking-[6px] text-[10px] font-black uppercase mb-2 block">
+                        {/* <span className="text-[#C6A75E] tracking-[6px] text-[10px] font-black uppercase mb-2 block">
                             Our Creators
-                        </span>
+                        </span> */}
                         <h2 className="text-4xl text-white font-serif">
-                            Visionary <span className="text-[#C6A75E] italic">Architects</span>
+                            Meet our <span className="text-[#C6A75E] italic">Team</span>
                         </h2>
                     </div>
                 </div>
@@ -160,19 +166,19 @@ export default function AboutPage() {
                         }}
                     >
                         {[
-                            { name: "Jonathan Sterling", role: "Design Lead", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400" },
-                            { name: "Victoria Chen", role: "Chief Architect", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400" },
-                            { name: "Marcus Aurelius", role: "Operations", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400" },
-                            { name: "Sarah Jenkins", role: "Finishing Specialist", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400" },
-                            { name: "Elena Rodriguez", role: "Interiors", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400" },
-                            { name: "David Chen", role: "Land Acquisition", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400" },
-                            // duplicated for infinite loop
-                            { name: "Jonathan Sterling", role: "Design Lead", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400" },
-                            { name: "Victoria Chen", role: "Chief Architect", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400" },
-                            { name: "Marcus Aurelius", role: "Operations", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400" },
-                            { name: "Sarah Jenkins", role: "Finishing Specialist", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400" },
-                            { name: "Elena Rodriguez", role: "Interiors", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400" },
-                            { name: "David Chen", role: "Land Acquisition", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400" }
+                            { name: 'Pavan Kumar Dasari', role: 'Founder of ILN India', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/pavan%20sir.jpeg' },
+                            { name: 'Uddav Goshika', role: 'Full Stack Developer ILN India', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/uddav.jpg' },
+
+                            { name: 'Boini SriHari', role: 'Frontend Developer ILN India', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/hari.jpeg' },
+                            { name: 'Swathi', role: 'Frontend Developer ILN India', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/swathi.jpeg' },
+                            { name: 'Bala Krishna', role: 'Frontend Developer ', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+
+                            { name: 'Prasad Benny', role: 'Frontend Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+
+                            { name: 'Mounika Reddy', role: 'Frontend Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+                            { name: 'Chandini', role: 'Full Stack Developer ILN India', img: 'https://raw.githubusercontent.com/BOINISRIHARI/Portfolio-Srihari/refs/heads/main/chandini.jpeg' },
+                            { name: 'Pradeep', role: 'Full Stack Developer', img: 'https://raw.githubusercontent.com/UddavGoshika/reales/refs/heads/main/default-avatar-profile-icon-transparent-600nw-2534623311.webp' },
+                            // Duplicate for seamless loop
                         ].map((member, i) => (
                             <div
                                 key={i}
@@ -181,7 +187,7 @@ export default function AboutPage() {
                                 <img
                                     src={member.img}
                                     alt={member.name}
-                                    className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-[1500ms]"
+                                    className="w-full h-full object-cover group-hover:opacity-100 transition-all duration-[1500ms]"
                                 />
 
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
@@ -223,80 +229,80 @@ export default function AboutPage() {
                         {[
                             {
                                 title: "ASTRA VALLEY",
-                                // subtitle: "RESORT THEMED LIVING",
-                                location: "Near Vizag-Bheemili, AP",
-                                // icon: <Palmtree className="w-12 h-12" />,
+                                subtitle: "RESORT THEMED LIVING",
+                                location: "Madugula, Vizag, AP",
+                                icon: <Palmtree className="w-12 h-12" />,
                                 desc: "Our flagship VMRDA-approved resort-themed layout. Designed for those seeking a retirement sanctuary or a high-growth investment asset.",
                                 howItWorks: "We acquire strategic land, secure VMRDA approvals, and build premium resort infrastructure (Pools, Gyms, 40ft wide roads) before plot allocation.",
                                 howToBuy: "1. Virtual Search & Filter > 2. Physical Site Visit > 3. Token Plot Selection > 4. Instant Legal Title Verification > 5. Registration.",
                                 image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1400",
-                                price: "Starting from ***"
+                                price: "Starting from 4500/-"
                             },
                             {
                                 title: "GOUTAM VALLEY",
-                                // subtitle: "ELITE COASTAL CORRIDOR",
+                                subtitle: "ELITE COASTAL CORRIDOR",
                                 location: "Coastal Road, Bheemili corridor",
-                                // icon: <Compass className="w-12 h-12" />,
+                                icon: <Compass className="w-12 h-12" />,
                                 desc: "Exclusive coastal residential plots in the fast-appreciating Bheemili-Vizag corridor. A project where nature meets sophisticated urban planning.",
                                 howItWorks: "Focused on environmental integration. We preserve natural topography while integrating 100% underground cabling and secure gated perimeters.",
                                 howToBuy: "Visit the Coastal Portal, select your preferred plot orientation (Vaastu Focused), and engage our finance advisors for immediate capital deployment.",
                                 image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400",
-                                price: "Starting from ***"
+                                price: "Starting from 7500/-"
                             },
                             {
                                 title: "FARM LANDS",
-                                // subtitle: "SUSTAINABLE ESCAPE",
+                                subtitle: "SUSTAINABLE ESCAPE",
                                 location: "Agri-Corridor, Vizianagaram",
-                                // icon: <Leaf className="w-12 h-12" />,
+                                icon: <Leaf className="w-12 h-12" />,
                                 desc: "High-yield farm land projects designed for the modern investor desiring both agricultural output and a peaceful green retreat.",
                                 howItWorks: "We identify fertile agrarian zones, develop high-end plantation infrastructure, and manage the ecological balance for sustainable growth.",
                                 howToBuy: "Select your acreage on the Farm portal, choose your crop/plantation preference, and complete digital KYC for immediate land entitlement.",
                                 image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1400",
-                                price: "Starting from ***"
+                                price: " Coming Soon.."
                             },
                             {
                                 title: "PRIVATE VILLAS",
-                                // subtitle: "BESPOKE ARCHITECTURE",
+                                subtitle: "BESPOKE ARCHITECTURE",
                                 location: "Premium Townships, Vizag",
-                                // icon: <Gem className="w-12 h-12" />,
+                                icon: <Gem className="w-12 h-12" />,
                                 desc: "Standalone masterpieces of privacy and bespoke design. These are high-ceiling, multi-tiered residences for ultimate exclusivity.",
                                 howItWorks: "Our architects work with you to customize interiors within the TATITO structural gold standards. We build, you live.",
                                 howToBuy: "Engagement through our 'Invest' portal for early stage reservation. Requires private consultation with our Chief Design Officer.",
                                 image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1400",
-                                price: "Starting from ***"
+                                price: " Coming Soon.."
                             },
                             {
                                 title: "BESPOKE INTERIORS",
-                                // subtitle: "CURATED LIVING SPACES",
+                                subtitle: "CURATED LIVING SPACES",
                                 location: "Pan-India Service",
-                                // icon: <Palette className="w-12 h-12" />,
+                                icon: <LayoutGrid className="w-12 h-12" />,
                                 desc: "Transforming empty structures into soulful masterpieces. Our interior design wing specializes in luxury curation, material sovereignty, and bespoke furniture.",
                                 howItWorks: "We begin with empathic discovery, followed by schematic alchemy and meticulous 3D visualization before onsite execution.",
                                 howToBuy: "Schedule a private consultation with our Chief Design Officer through the 'Interiors' portal for a personalized luxury lookbook.",
                                 image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1400",
-                                price: "Starting from ***"
+                                price: " Coming Soon.."
                             },
                             {
                                 title: "LUXURY APARTMENTS",
-                                // subtitle: "VERTICAL TOWNSHIPS",
+                                subtitle: "VERTICAL TOWNSHIPS",
                                 location: "Urban Core, Vizag & AP",
-                                // icon: <Building2 className="w-12 h-12" />,
+                                icon: <Building2 className="w-12 h-12" />,
                                 desc: "High-rise sophisticated living in the heart of urban hubs. Integrated with smart technology and Otis high-speed security.",
                                 howItWorks: "Vertical integration of life and workspace. We provide 24/7 power backup and RO water systems within a gated vertical perimeter.",
                                 howToBuy: "Select your 'Level' (floor), analyze the panoramic view quadrant, and initiate interest via our 'Analyze Investment' button.",
                                 image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400",
-                                price: "Starting from ***"
+                                price: " Coming Soon.."
                             },
                             {
                                 title: "OPEN PLOTS & ESTATES",
-                                // subtitle: "LAND ACQUISITION",
+                                subtitle: "LAND ACQUISITION",
                                 location: "Pan-AP Expansion Zones",
-                                // icon: <Map className="w-12 h-12" />,
+                                icon: <Map className="w-12 h-12" />,
                                 desc: "Strategic land nodes across AP/Telangana. Clean titles, clear boundaries, and immediate growth potential.",
                                 howItWorks: "We secure huge land parcels, manage all government approvals (LP Numbers), and develop 40ft roads before hand-over.",
                                 howToBuy: "Direct purchase via our 'Open Plots' gateway. High liquidity assets that can be registered in your choice of name immediately.",
                                 image: "https://images.unsplash.com/photo-1444676632488-26a136c45b9b?q=80&w=1200",
-                                price: "Starting from ***"
+                                price: " Coming Soon.."
                             }
                         ].map((item, i) => (
                             <motion.div
@@ -338,7 +344,7 @@ export default function AboutPage() {
 
                                         <div className="flex flex-wrap items-center gap-6 pt-10 border-t border-white/5">
                                             <div className="flex-1">
-                                                <span className="text-[#C6A75E] font-serif italic text-xl block mb-1">{item.price}</span>
+                                                <span className="text-[#C6A75E]  text-xl block mb-1">{item.price}</span>
                                                 <span className="text-[9px] tracking-[2px] text-[#7A7A7A] uppercase font-bold">Base Investment Value</span>
                                             </div>
                                             <div className="flex gap-4">

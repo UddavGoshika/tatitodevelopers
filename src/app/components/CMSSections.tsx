@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { motion } from 'motion/react';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'http://localhost:4000/api';
 
 // --- BLOCK RENDERERS ---
 
@@ -75,6 +74,68 @@ const Testimonials = ({ content }: any) => (
     </section>
 );
 
+const PlotList = ({ content }: any) => (
+    <section className="py-24 bg-[#0B0B0D] px-8">
+        <div className="max-w-[1440px] mx-auto">
+            <h2 className="text-5xl font-serif text-white text-center mb-16 uppercase tracking-widest">{content.heading || 'Available Units'}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {content.plots?.map((p: any, i: number) => (
+                    <div key={i} className="bg-[#111113] border border-white/5 rounded-[40px] p-10 hover:border-[#C6A75E]/40 transition-all group">
+                        <div className="flex justify-between items-start mb-8">
+                            <h3 className="text-3xl font-serif text-white">Unit {p.id}</h3>
+                            <span className={`px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase ${p.status === 'Available' ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500'}`}>
+                                {p.status}
+                            </span>
+                        </div>
+                        <div className="space-y-4">
+                            <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-gray-500">
+                                <span>Dimension</span>
+                                <span className="text-[#C6A75E]">{p.size}</span>
+                            </div>
+                            <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-gray-500">
+                                <span>Launch Price</span>
+                                <span className="text-[#C6A75E]">{p.price}</span>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+);
+
+const ProjectTabs = ({ content }: any) => (
+    <section className="py-12 bg-white px-8">
+        <div className="max-w-[1440px] mx-auto">
+            <div className="flex justify-center border-b border-gray-100 mb-12 overflow-x-auto whitespace-nowrap scrollbar-hide">
+                {content.tabs?.map((t: string) => (
+                    <div key={t} className={`px-12 py-6 text-[10px] font-black uppercase tracking-[0.4em] transition-all cursor-pointer ${content.activeTab === t ? 'text-[#C6A75E] border-b-2 border-[#C6A75E]' : 'text-gray-400 hover:text-black'}`}>
+                        {t}
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+);
+
+const Amenities = ({ content }: any) => (
+    <section className="py-24 bg-[#F9FAFB] px-8">
+        <div className="max-w-[1440px] mx-auto">
+            <h2 className="text-5xl font-serif text-black text-center mb-20 uppercase tracking-widest">{content.heading || 'Elite Amenities'}</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                {content.items?.map((item: any, i: number) => (
+                    <div key={i} className="aspect-square bg-white rounded-[48px] p-8 shadow-sm hover:shadow-xl transition-all border border-gray-50 flex flex-col items-center justify-center gap-6 group">
+                        <div className="w-20 h-20 rounded-[24px] bg-[#C6A75E]/5 flex items-center justify-center text-[#C6A75E] group-hover:bg-[#C6A75E] group-hover:text-black transition-all">
+                             <div className="w-8 h-8 rounded-full border-2 border-current"></div>
+                        </div>
+                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-600 text-center">{item.title}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+);
+
 // --- MAIN RENDERER ---
 
 export const CMSSectionsRenderer = ({ slug }: { slug: string }) => {
@@ -108,6 +169,9 @@ export const CMSSectionsRenderer = ({ slug }: { slug: string }) => {
                     case 'Features': return <Features key={section._id} content={section.content} />;
                     case 'FAQ': return <FAQ key={section._id} content={section.content} />;
                     case 'Testimonials': return <Testimonials key={section._id} content={section.content} />;
+                    case 'PlotList': return <PlotList key={section._id} content={section.content} />;
+                    case 'ProjectTabs': return <ProjectTabs key={section._id} content={section.content} />;
+                    case 'Amenities': return <Amenities key={section._id} content={section.content} />;
                     default: return null;
                 }
             })}
